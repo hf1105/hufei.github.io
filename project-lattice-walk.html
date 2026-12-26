@@ -1,0 +1,143 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>格子与图中游走 · 项目说明</title>
+  <link rel="icon" href="assets/cat-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="index.html">
+      <img class="brand-cat" src="assets/cat-logo.svg" alt="">
+      <span>胡菲 的个人站</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开菜单">☰ 菜单</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="about.html">介绍</a></li>
+      <li><a class="active" href="projects.html">项目</a></li>
+      <li><a href="contact.html">联系</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="btn btn--sm nav-cta" href="contact.html">联系我</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1>格子与图中游走：数组与链表格子的随机行走实验</h1>
+    <p class="accent accent-orange">2026.09.30 · 数据结构与算法分析实验 · 个人完成</p>
+    <p>
+      <span class="tag">C</span><span class="tag">Python</span><span class="tag">ctypes</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span><span class="tag">数据结构</span>
+    </p>
+    <a class="btn ghost" href="projects.html">← 返回项目列表</a>
+  </section>
+
+  <section class="section">
+    <h2>项目背景</h2>
+    <div class="card">
+      <p>实验围绕格点邻域访问、地势粗糙度统计和温度模型随机行走展开。检查点 1 使用静态数组实现 101×101 格子；检查点 2 使用四方向指针节点构造链状格子，验证从数组组织到链表组织的数据转换、遍历和随机行走路径。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>模型与实现</h2>
+    <div class="card">
+      <h3>检查点 1：静态数组格子</h3>
+      <ul class="plain">
+        <li>使用 101×101 二维数组保存格点高度值，地势取值范围为 [0, 1)。</li>
+        <li>实现四种地势分布：随机重排、行优先排序、按 i+j 排序、按到中心距离排序。</li>
+        <li>局域粗糙度为当前格点与上下左右邻点高度差绝对值之和；全局粗糙度为所有格点局域粗糙度之和。</li>
+        <li>温度模型随机行走中，高度下降的移动直接接受；高度上升时按 exp(-Δ/T) 的概率接受，路径长度为 5000 步。</li>
+        <li>Python 通过 ctypes 加载 C 核心库，传入地势数组并取回行走路径，再用 Matplotlib 绘制三维地形图与等高线图。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>检查点 2：链状格子</h3>
+      <ul class="plain">
+        <li>节点结构体保存坐标 i、j、高度值以及 up、down、left、right 四个指针。</li>
+        <li>先用静态二维指针数组辅助建立 101×101 链表网格，边界节点对应方向为空指针，入口为中心节点 (50, 50)。</li>
+        <li>将数组地势写入链表节点，再从中心入口出发，使用队列和 visited 标记完成 BFS 遍历。</li>
+        <li>在链表格子上计算邻域粗糙度，并沿用检查点 1 的温度模型规则完成随机行走。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>结果展示</h2>
+    <div class="card">
+      <img class="project-image detail-image" src="assets/images/lattice/lattice-center-distance-contour.png" alt="按到中心距离排序的地形等高线图：红色折线为从中心出发的随机行走路径">
+      <img class="project-image detail-image" src="assets/images/lattice/lattice-random-contour.png" alt="随机重排地形等高线图：地势相邻高度差异较大，红色折线为随机行走路径">
+      <ul class="plain">
+        <li>随机重排地势的相邻高度差异最大，结果图中全局粗糙度约为 13387.38。</li>
+        <li>行优先排序地势全局粗糙度约为 202.19；按 i+j 排序约为 267.31；按到中心距离排序约为 509.83。</li>
+        <li>链表格子 BFS 遍历节点规模为 101×101，与数组格子保持一致；随机行走路径从中心入口出发并记录 5000 步位置。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>我的分工</h2>
+    <div class="card">
+      <ul class="plain">
+        <li>完成两个检查点的 C 核心函数、头文件声明和格点邻域访问逻辑。</li>
+        <li>对接 Python ctypes：设置函数签名，传递地势数组指针和路径数组，取回行走结果。</li>
+        <li>编写 NumPy 地势生成、Matplotlib 三维曲面与等高线绘图脚本，记录不同地势分布的粗糙度结果。</li>
+        <li>完成链表节点四向建链、数组到链表地势转换、中心入口 BFS 遍历和链表随机行走。</li>
+        <li>整理源码与检查点说明文档；附件中未复制编译产物，可按说明文档中的命令本地编译运行。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>项目附件</h2>
+    <div class="card">
+      <p><a href="project-lattice-walk-files.html#lab2-overview-md" target="_blank" rel="noopener">查看实验总说明 →</a></p>
+      <p><a href="project-lattice-walk-files.html#lab2-checkpoint1-md" target="_blank" rel="noopener">查看检查点 1 说明文档 →</a></p>
+      <p><a href="project-lattice-walk-files.html#lab2-checkpoint2-md" target="_blank" rel="noopener">查看检查点 2 说明文档 →</a></p>
+      <p><a href="project-lattice-walk-files.html#lattice-h" target="_blank" rel="noopener">查看数组格子头文件 lattice.h →</a></p>
+      <p><a href="project-lattice-walk-files.html#lattice-c" target="_blank" rel="noopener">查看数组格子源码 lattice.c →</a></p>
+      <p><a href="project-lattice-walk-files.html#linked_lattice-h" target="_blank" rel="noopener">查看链表格子头文件 linked_lattice.h →</a></p>
+      <p><a href="project-lattice-walk-files.html#linked_lattice-c" target="_blank" rel="noopener">查看链表格子源码 linked_lattice.c →</a></p>
+      <p><a href="project-lattice-walk-files.html#run_checkpoint1-py" target="_blank" rel="noopener">查看检查点 1 绘图脚本 run_checkpoint1.py →</a></p>
+      <p><a href="project-lattice-walk-files.html#run_checkpoint2-py" target="_blank" rel="noopener">查看检查点 2 绘图脚本 run_checkpoint2.py →</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="assets/cat-logo.svg" alt="">
+      <span>胡菲 的个人站</span>
+    </div>
+    <div class="footer-meta">
+      <div>© <span id="year">2026</span> 胡菲 · 个人网站</div>
+      <div class="quick">
+        <a href="index.html">首页</a>
+        <a href="about.html">介绍</a>
+        <a href="projects.html">项目</a>
+        <a href="contact.html">联系</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function () {
+    links.classList.toggle('open');
+  });
+</script>
+
+</body>
+</html>

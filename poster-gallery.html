@@ -1,0 +1,177 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>校园宣传海报 · 个人网站</title>
+  <link rel="icon" href="assets/cat-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .poster-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .poster-figure {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .poster-media {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      min-height: 300px;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .poster-media img {
+      max-width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+    }
+    .poster-figure--wide {
+      grid-column: 1 / -1;
+    }
+    .poster-figure--wide .poster-media {
+      min-height: 360px;
+    }
+    .poster-figure--wide .poster-media img {
+      max-height: 520px;
+    }
+    .poster-figure figcaption {
+      margin-top: 12px;
+      color: var(--ink-soft);
+      font-size: .9rem;
+      line-height: 1.6;
+    }
+    @media (max-width: 760px) {
+      .poster-gallery { grid-template-columns: 1fr; }
+      .poster-media { min-height: 220px; }
+      .poster-media img { max-height: 360px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="index.html">
+      <img class="brand-cat" src="assets/cat-logo.svg" alt="">
+      <span>胡菲 的个人站</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开菜单">☰ 菜单</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">首页</a></li>
+      <li><a class="active" href="about.html">介绍</a></li>
+      <li><a href="projects.html">项目</a></li>
+      <li><a href="contact.html">联系</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="btn btn--sm nav-cta" href="contact.html">联系我</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1>校园宣传海报</h1>
+    <p>在校期间参与学生会宣媒工作与主题宣传设计的部分海报作品，涵盖主题宣传、活动推广、招新与作品展示等内容。</p>
+  </section>
+
+  <section class="section">
+    <div class="poster-gallery">
+      <figure class="poster-figure">
+        <div class="poster-media">
+          <img src="assets/images/posters/youth-league-display.jpg" alt="理学院共青团工作展示海报">
+        </div>
+        <figcaption>理学院共青团工作展示</figcaption>
+      </figure>
+
+      <figure class="poster-figure">
+        <div class="poster-media">
+          <img src="assets/images/posters/fifth-plenary-session.jpg" alt="二十届五中全会主题宣传海报">
+        </div>
+        <figcaption>二十届五中全会主题宣传</figcaption>
+      </figure>
+
+      <figure class="poster-figure">
+        <div class="poster-media">
+          <img src="assets/images/posters/public-welfare-class.jpg" alt="公益课堂宣传海报">
+        </div>
+        <figcaption>公益课堂宣传海报</figcaption>
+      </figure>
+
+      <figure class="poster-figure">
+        <div class="poster-media">
+          <img src="assets/images/posters/reading-event.jpg" alt="书香阅读活动海报">
+        </div>
+        <figcaption>书香阅读活动海报</figcaption>
+      </figure>
+
+      <figure class="poster-figure">
+        <div class="poster-media">
+          <img src="assets/images/posters/recruitment-poster.jpg" alt="团委宣媒部招新海报">
+        </div>
+        <figcaption>团委宣媒部招新海报</figcaption>
+      </figure>
+
+      <figure class="poster-figure">
+        <div class="poster-media">
+          <img src="assets/images/posters/career-photo-day.jpg" alt="青春职影记公益服务活动海报">
+        </div>
+        <figcaption>青春职影记公益服务活动</figcaption>
+      </figure>
+
+      <figure class="poster-figure poster-figure--wide">
+        <div class="poster-media">
+          <img src="assets/images/posters/poster-exhibition.jpg" alt="主题作品风采展示海报">
+        </div>
+        <figcaption>主题作品风采展示</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <a class="btn ghost back-to-project" href="about.html">← 返回介绍页</a>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="assets/cat-logo.svg" alt="">
+      <span>胡菲 的个人站</span>
+    </div>
+    <div class="footer-meta">
+      <div>© <span id="year">2026</span> 胡菲 · 个人网站</div>
+      <div class="quick">
+        <a href="index.html">首页</a>
+        <a href="about.html">介绍</a>
+        <a href="projects.html">项目作品</a>
+        <a href="contact.html">联系</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function () {
+    links.classList.toggle('open');
+  });
+</script>
+
+</body>
+</html>

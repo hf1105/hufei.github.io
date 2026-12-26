@@ -1,0 +1,121 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>三体问题数值模拟 · 项目说明</title>
+  <link rel="icon" href="assets/cat-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="index.html">
+      <img class="brand-cat" src="assets/cat-logo.svg" alt="">
+      <span>胡菲 的个人站</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开菜单">☰ 菜单</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="about.html">介绍</a></li>
+      <li><a class="active" href="projects.html">项目</a></li>
+      <li><a href="contact.html">联系</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="btn btn--sm nav-cta" href="contact.html">联系我</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1>三体问题数值模拟：周期轨道与混沌敏感性对比</h1>
+    <p class="accent accent-orange">2026.09.02—2026.09.03 · Python 数值模拟课程实践</p>
+    <p>
+      <span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span><span class="tag">数值模拟</span>
+    </p>
+    <a class="btn ghost" href="projects.html">← 返回项目列表</a>
+  </section>
+
+  <section class="section">
+    <h2>项目背景</h2>
+    <div class="card">
+      <p>三体问题是经典力学中的典型混沌问题。本项目以三个天体的引力绕转为研究对象，先复现著名的 8 字形周期轨道，再对其中一个天体的速度施加 1% 扰动，对比初值微小差异如何导致轨迹明显不同。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>方法与建模</h2>
+    <div class="card">
+      <ul class="plain">
+        <li>使用 12 维向量记录三个天体的位置与速度，即每个天体包含 x、y、vx、vy 四个状态量。</li>
+        <li>根据牛顿万有引力定律计算天体之间的相互作用力与加速度。</li>
+        <li>使用四阶龙格-库塔（RK4）方法离散化微分方程，逐步推进模拟。</li>
+        <li>模拟时间步长 dt = 0.001，总时长 50 秒，并通过系统总能量漂移检查数值稳定性。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>轨迹对比结果</h2>
+    <div class="card">
+      <img class="project-image detail-image" src="assets/images/three-body/three-body-trajectory.png" alt="三体问题轨迹对比图：左侧为 8 字形周期轨道，右侧为初值扰动 1% 后的混沌轨迹">
+      <p>左图为稳定的 8 字形周期轨道；右图为速度扰动 1% 后的轨迹发散结果。在 dt = 0.001 的设置下，系统能量漂移控制在 0.5% 以内，用以排除明显的数值误差影响。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>实践过程与收获</h2>
+    <div class="card">
+      <ul class="plain">
+        <li>完成 Python 虚拟环境配置，安装 NumPy 与 Matplotlib。</li>
+        <li>完成建模、RK4 求解、轨迹绘图与实验记录，整理稳定轨道与扰动轨道两组结果。</li>
+        <li>对比不同时间步长下的结果：dt = 0.01 时步长过大，误差积累明显；缩小到 dt = 0.001 后，能量漂移得到控制。</li>
+        <li>通过项目进一步理解了混沌系统对初值的敏感性，以及数值模拟中步长收敛性检查的重要性。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>项目附件</h2>
+    <div class="card">
+      <p><a href="project-three-body-files.html#project-report-md" target="_blank" rel="noopener">查看项目报告（Markdown）→</a></p>
+      <p><a href="project-three-body-files.html#three_body-py" target="_blank" rel="noopener">查看源代码 three_body.py →</a></p>
+      <p><a href="project-three-body-files.html#experiment-log-md" target="_blank" rel="noopener">查看实验日志 →</a></p>
+      <p><a href="project-three-body-files.html#difficulty-log-md" target="_blank" rel="noopener">查看困难日志 →</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="assets/cat-logo.svg" alt="">
+      <span>胡菲 的个人站</span>
+    </div>
+    <div class="footer-meta">
+      <div>© <span id="year">2026</span> 胡菲 · 个人网站</div>
+      <div class="quick">
+        <a href="index.html">首页</a>
+        <a href="about.html">介绍</a>
+        <a href="projects.html">项目</a>
+        <a href="contact.html">联系</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function () {
+    links.classList.toggle('open');
+  });
+</script>
+
+</body>
+</html>

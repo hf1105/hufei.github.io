@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 110">
+  <defs>
+    <filter id="soft"><feGaussianBlur stdDeviation="1.6"/></filter>
+  </defs>
+  <polygon points="55,10 69,42 103,45 78,68 86,101 55,84 24,101 32,68 7,45 41,42" fill="#F6BE6A" filter="url(#soft)"/>
+  <polygon points="55,16 67,44 96,47 74,66 81,94 55,79 29,94 36,66 14,47 43,44" fill="none" stroke="#D69B45" stroke-width="2.5" stroke-linejoin="round" opacity="0.6"/>
+</svg>

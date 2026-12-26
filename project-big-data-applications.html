@@ -1,0 +1,397 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="assets/cat-logo.svg" type="image/svg+xml">
+  <title>应用篇 · 城市中的大数据 · 数智赋能</title>
+  <style>
+    :root {
+      --navy: #1E3A8A;
+      --cyan: #06B6D4;
+      --ink: #1F2937;
+      --muted: #64748B;
+      --bg: #F5F8FC;
+      --card: #FFFFFF;
+      --line: #E3EAF6;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.75;
+    }
+    a { color: var(--cyan); }
+    .page-bg {
+      position: fixed; inset: 0; z-index: 0;
+      background-color: #F4F7FB;
+      background-size: cover; background-position: center; background-repeat: no-repeat;
+    }
+    .page-bg::after {
+      content: ""; position: absolute; inset: 0;
+      background: rgba(255, 255, 255, 0.75);
+    }
+    main, footer.site-footer { position: relative; z-index: 1; }
+
+    .site-header { background: var(--navy); position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 14px rgba(15, 35, 90, .18); }
+    .nav-wrap {
+      max-width: 1100px; margin: 0 auto; padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .nav-brand { color: #fff; font-weight: 700; font-size: 1.02rem; text-decoration: none; letter-spacing: .5px; }
+    .site-nav { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .site-nav a {
+      color: #DCE8FF; text-decoration: none; padding: 8px 14px; border-radius: 8px;
+      font-size: .95rem; transition: background .2s, color .2s;
+    }
+    .site-nav a:hover { background: rgba(255, 255, 255, .14); color: #fff; }
+    .site-nav a.active { background: var(--cyan); color: #08213F; font-weight: 700; }
+    .nav-toggle {
+      display: none; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .25);
+      color: #fff; font-size: 1.25rem; line-height: 1; padding: 7px 12px; border-radius: 8px; cursor: pointer;
+    }
+    .page-indicator {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.82rem;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 40px 20px 56px; }
+    .section-title {
+      font-size: 1.85rem; font-weight: 800; color: var(--navy); margin: 0 0 6px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .section-title::before {
+      content: ""; width: 8px; height: 28px; border-radius: 4px;
+      background: linear-gradient(var(--cyan), var(--navy));
+    }
+    .section-sub { color: var(--muted); margin: 0 0 32px 20px; max-width: 760px; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px;
+      box-shadow: 0 6px 20px rgba(30, 58, 138, .08);
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(30, 58, 138, .14); }
+
+    .scene-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .scene-img {
+      width: 100%; height: 180px; object-fit: cover; object-position: center;
+      border-radius: 10px; display: block; margin: 0 0 10px;
+    }
+    .scene-caption { margin: 0 0 10px; font-size: 13px; color: #64748B; text-align: left; }
+    .scene-icon { color: var(--cyan); display: inline-flex; align-items: center; flex: 0 0 auto; }
+    .scene h3 { margin: 0 0 8px; color: var(--navy); font-size: 1.2rem; display: flex; align-items: center; gap: 8px; }
+    .scene .desc { margin: 0 0 12px; color: var(--muted); }
+    .scene .change {
+      margin: 0; background: #EAF7FB; color: #0A7F94; border-radius: 10px;
+      padding: 10px 14px; font-weight: 600; font-size: .92rem;
+    }
+
+    .common { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .common .card { border-left: 5px solid var(--cyan); }
+    .common h3 { margin: 0 0 6px; color: var(--navy); font-size: 1.1rem; }
+    .common p { margin: 0; color: var(--muted); }
+
+    .summary {
+      margin-top: 40px; padding: 28px 24px; border-radius: 16px;
+      background: var(--navy); color: #EAF1FF; font-weight: 600;
+      border-left: 6px solid var(--cyan);
+    }
+
+    footer.site-footer { background: var(--navy); color: #C9D8F5; text-align: center; padding: 24px 20px; font-size: .92rem; }
+    .footer-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 12px; }
+    .footer-nav a { color: #A9C8FF; text-decoration: none; }
+    .footer-nav a:hover { color: #fff; text-decoration: underline; }
+    .next-btn {
+      position: fixed; right: 24px; bottom: 24px; z-index: 60;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--cyan); color: #08213F; padding: 12px 20px;
+      border-radius: 999px; text-decoration: none; font-weight: 600;
+      box-shadow: 0 10px 26px rgba(6, 182, 212, .35);
+      transition: background .2s, transform .2s;
+    }
+    .next-btn:hover { background: #0AA2C4; transform: translateY(-2px); }
+    .prev-btn {
+      position: fixed; left: 24px; bottom: 24px; z-index: 60;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--cyan); color: #08213F; padding: 12px 20px;
+      border-radius: 999px; text-decoration: none; font-weight: 600;
+      box-shadow: 0 10px 26px rgba(6, 182, 212, .35);
+      transition: background .2s, transform .2s;
+    }
+    .prev-btn:hover { background: #0AA2C4; transform: translateY(-2px); }
+
+    @media (max-width: 768px) {
+      .nav-toggle { display: block; }
+      .site-nav { display: none; width: 100%; flex-direction: column; align-items: stretch; }
+      .site-nav.open { display: flex; }
+      .site-nav a { text-align: center; }
+      .scene-grid { grid-template-columns: 1fr; }
+      .scene-img { height: 200px; }
+    }
+    /* ==== 暗色主题统一覆盖 ==== */
+    :root {
+      --bg: #0B1E3F;
+      --card: rgba(255, 255, 255, 0.06);
+      --ink: #F2F7FC;
+      --muted: #B9CBE0;
+      --line: rgba(255, 255, 255, 0.12);
+    }
+    body { background: #0B1E3F; color: #F2F7FC; }
+    .page-bg {
+      background-color: #0B1E3F;
+      background-image: url('assets/images/big-data/dark-bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .page-bg::after { background: rgba(8, 22, 48, 0.55); }
+    .site-header { background: rgba(14, 37, 77, 0.88); }
+    .nav-brand { color: #F2F7FC; }
+    .site-nav a { color: #D6E4F2; }
+    .site-nav a:hover { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; }
+    .site-nav a.active { background: #06B6D4; color: #0B1E3F; }
+    .nav-toggle { color: #D6E4F2; background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.25); }
+    .section-title { color: #FFFFFF; }
+    .section-title::before { background: #06B6D4; }
+    .section-sub { color: #B9CBE0; }
+    .card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+    .card:hover { box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35); }
+    .summary {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-left: 4px solid #06B6D4;
+      color: #F2F7FC;
+    }
+    .summary h2, .summary .ending { color: #7FD8EC; }
+    footer.site-footer { background: rgba(14, 37, 77, 0.9); color: #8FA8C4; }
+    .footer-nav a { color: #8FA8C4; }
+    .footer-nav a:hover { color: #FFFFFF; }
+    .next-btn, .prev-btn { background: #06B6D4; color: #0B1E3F; }
+    .next-btn:hover, .prev-btn:hover { background: #0AA2C4; }
+
+    .scene h3 { color: #7FD8EC; }
+    .scene .change { background: rgba(6, 182, 212, 0.12); color: #7FD8EC; }
+    .scene-caption { color: #9FB6CF; }
+    .common h3 { color: #7FD8EC; }
+    /* ==== 投影排版调整 ==== */
+    body { font-size: 16px; line-height: 1.8; color: #DCE7F5; }
+    :root { --ink: #DCE7F5; --muted: #DCE7F5; }
+    .section-title { font-size: 36px; color: #FFFFFF; }
+    h1.section-title { font-size: 40px; }
+    .section-sub { font-size: 18px; color: #DCE7F5; line-height: 1.8; }
+    .summary { color: #DCE7F5; }
+    .scene .change { font-size: 16px; color: #DCE7F5; }
+    .reading-plate {
+      background: rgba(8, 20, 40, .62);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border-radius: 20px;
+      padding: 32px;
+    }
+    .quote-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.12), transparent 72%),
+        linear-gradient(135deg, rgba(6, 30, 66, 0.85), rgba(8, 45, 80, 0.75));
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      border-left: 6px solid #06B6D4;
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin: 48px 0 32px;
+      max-width: 1200px;
+      color: #FFFFFF;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.7;
+      letter-spacing: 0.5px;
+      box-shadow: 0 0 12px rgba(6, 182, 212, 0.5);
+    }
+    .quote-card::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 2px;
+      border-radius: 1px;
+      background: #06B6D4;
+    }
+    @media (max-width: 768px) {
+      .quote-card {
+        padding: 20px;
+        font-size: 17px;
+      }
+      .quote-card::after {
+        bottom: 12px;
+      }
+    }
+    .highlight {
+      color: #5EE6F5;
+      text-shadow: 0 0 10px rgba(6, 182, 212, 0.45);
+    }
+  
+    .back-to-main { display:inline-block; margin: 0 0 12px; color:#7FD8EC; text-decoration:none; }
+
+    .return-to-site {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 59;
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF;
+      color: #0B1E3F;
+      padding: 10px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    }
+    .return-to-site:hover { background: #E6F7FB; color: #0B1E3F; }
+
+    @media (max-width: 768px) {
+      .return-to-site { bottom: 84px; }
+    }
+
+</style>
+</head>
+<body>
+  <div class="page-bg"></div>
+  <a class="return-to-site" href="projects.html">← 返回个人网站</a>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="nav-brand" href="project-big-data.html">数智赋能</a>
+      <button class="nav-toggle" type="button" aria-label="打开导航菜单">☰</button>
+      <nav class="site-nav" id="siteNav">
+        <a href="project-big-data.html">首页 · 概览</a>
+        <a href="project-big-data-technology.html">技术篇 · 数据如何被处理</a>
+        <a class="active" href="project-big-data-applications.html">应用篇 · 城市中的大数据</a>
+        <a href="project-big-data-future.html">展望篇 · 挑战与未来</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="reading-plate">
+    <h1 class="section-title">应用篇：大数据就在我们身边</h1>
+    <p class="section-sub">城市中的大数据——交通、环境、医疗、公共服务，让城市运转更高效。</p>
+
+    <section>
+      <h2 class="section-title">四个典型应用场景</h2>
+      <div class="scene-grid" style="margin-top: 26px;">
+        <div class="card scene">
+          <img class="scene-img" src="assets/images/big-data/traffic.jpg" alt="智慧交通：城市路口车流航拍" />
+          <p class="scene-caption">城市路口车流监测实拍</p>
+          <h3><span class="scene-icon">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="8" y="3" width="8" height="18" rx="3"/>
+              <circle cx="12" cy="8" r="1.8" fill="currentColor" stroke="none"/>
+              <circle cx="12" cy="13" r="1.8" fill="currentColor" stroke="none"/>
+              <circle cx="12" cy="18" r="1.8" fill="currentColor" stroke="none"/>
+            </svg>
+          </span>智慧交通</h3>
+          <p class="desc">通过路况采集与车流分析，实时监测道路拥堵状况，辅助信号灯配时优化与出行路线引导。</p>
+          <p class="change">带来的改变：减少等待时间，提升道路通行效率。</p>
+        </div>
+        <div class="card scene">
+          <img class="scene-img" src="assets/images/big-data/environment.jpg" alt="环境监测：湖畔大气监测站" />
+          <p class="scene-caption">湖畔大气环境监测站实拍</p>
+          <h3><span class="scene-icon">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 20C4 10 10 4 20 4c0 10-6 16-16 16Z"/>
+              <path d="M4 20C8 14 12 10 16 7"/>
+            </svg>
+          </span>环境监测</h3>
+          <p class="desc">利用监测站点与传感器数据，跟踪空气质量、水质等指标变化，及时发现污染风险并辅助治理决策。</p>
+          <p class="change">带来的改变：环境问题更早被发现，治理更有针对性。</p>
+        </div>
+        <div class="card scene">
+          <img class="scene-img" src="assets/images/big-data/medical.jpg" alt="智慧医疗：医护人员调阅电子病历" />
+          <p class="scene-caption">医护人员调阅电子病历实拍</p>
+          <h3><span class="scene-icon">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <rect x="3" y="3" width="18" height="18" rx="4"/>
+              <path d="M12 8v8M8 12h8"/>
+            </svg>
+          </span>智慧医疗</h3>
+          <p class="desc">结合就诊记录与检查数据，辅助医生了解病史、分析疾病分布，提升诊疗与公共卫生预警的效率。</p>
+          <p class="change">带来的改变：就医流程更顺畅，健康服务更及时。</p>
+        </div>
+        <div class="card scene">
+          <img class="scene-img" src="assets/images/big-data/public-service.jpg" alt="公共服务与民生：政务窗口接待办事群众" />
+          <p class="scene-caption">政务窗口接待办事群众实拍</p>
+          <h3><span class="scene-icon">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="8" r="3"/>
+              <path d="M3 19c0-3 2.7-5 6-5s6 2 6 5"/>
+              <path d="M16 7a3 3 0 0 1 0 6M17 14c2.4.6 4 2.3 4 5"/>
+            </svg>
+          </span>公共服务与民生</h3>
+          <p class="desc">汇总市民咨询、办事与反馈数据，分析公众关注的问题，帮助公共服务部门优化资源配置与服务安排。</p>
+          <p class="change">带来的改变：服务供给更贴近市民实际需求。</p>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin-top: 44px;">
+      <h2 class="section-title">这些案例有什么共同点？</h2>
+      <div class="common" style="margin-top: 26px;">
+        <div class="card">
+          <h3>共同点一</h3>
+          <p>都以真实场景中的数据为基础。</p>
+        </div>
+        <div class="card">
+          <h3>共同点二</h3>
+          <p>都经过分析后转化为具体的管理或服务决策。</p>
+        </div>
+        <div class="card">
+          <h3>共同点三</h3>
+          <p>最终目标是提升城市运行效率与居民生活质量。</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="quote-card">技术价值最终要落到<span class="highlight">生活场景</span>里——数据是否有用，要看它是否真正<span class="highlight">解决了城市中的问题</span>。</div>
+    </div>
+  </main>
+
+  <a class="prev-btn" href="project-big-data-technology.html">← 上一页</a>
+  <a class="next-btn" href="project-big-data-future.html">下一页 →</a>
+  <footer class="site-footer">
+      <a class="back-to-main" href="projects.html">← 返回项目列表</a>
+
+    <div class="footer-nav">
+      <a href="project-big-data.html">首页 · 概览</a>
+      <a href="project-big-data-technology.html">技术篇 · 数据如何被处理</a>
+      <a href="project-big-data-applications.html">应用篇 · 城市中的大数据</a>
+      <a href="project-big-data-future.html">展望篇 · 挑战与未来</a>
+    </div>
+    <p>课堂展示 · 数据科学与大数据技术专业</p>
+  </footer>
+
+  <script>
+    var navToggle = document.querySelector('.nav-toggle');
+    var siteNav = document.getElementById('siteNav');
+    if (navToggle && siteNav) {
+      navToggle.addEventListener('click', function () {
+        siteNav.classList.toggle('open');
+      });
+    }
+  </script>
+</body>
+</html>

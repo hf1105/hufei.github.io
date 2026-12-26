@@ -1,0 +1,11 @@
+# WorkBuddy / 本地调试记录，不上传到课程仓库
+.workbuddy/
+
+# 早期复制的旧网站备份；当前线上版本使用根目录的 project-big-data-*.html
+projects/big-data-website/
+
+# 系统与编辑器临时文件
+Thumbs.db
+.DS_Store
+*.tmp
+*.log

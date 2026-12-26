@@ -1,0 +1,267 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>联系方式 · 个人网站</title>
+  <link rel="icon" href="assets/cat-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .contact-form {
+      display: grid;
+      gap: 14px;
+      max-width: 680px;
+    }
+    .form-field {
+      display: grid;
+      gap: 6px;
+    }
+    .form-field label {
+      font-weight: 600;
+      color: var(--ink);
+      font-size: .95rem;
+    }
+    .form-field input,
+    .form-field textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font: inherit;
+      background: #fff;
+      color: var(--ink);
+    }
+    .form-field textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    .form-field input:focus,
+    .form-field textarea:focus {
+      outline: 2px solid var(--brand-tint);
+      border-color: var(--brand);
+    }
+    .form-status {
+      margin: 0;
+      min-height: 1.5em;
+      line-height: 1.6;
+    }
+    .form-status.success { color: #15803d; }
+    .form-status.error { color: var(--placeholder); }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="index.html">
+      <img class="brand-cat" src="assets/cat-logo.svg" alt="">
+      <span>胡菲 的个人站</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开菜单">☰ 菜单</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="about.html">介绍</a></li>
+      <li><a href="projects.html">项目</a></li>
+      <li><a class="active" href="contact.html">联系</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="btn btn--sm nav-cta" href="contact.html">联系我</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1>联系我</h1>
+    <p class="accent accent-blue">欢迎通过下面的公开邮箱或 GitHub 与我交流，也欢迎star我的项目。</p>
+  </section>
+
+  <section class="section">
+    <h2>公开联系方式</h2>
+    <div class="grid">
+      <div class="card contact-card">
+        <h3>📧 公开邮箱</h3>
+        <p class="contact-text">邮箱地址：<a href="mailto:644115250@qq.com">644115250@qq.com</a></p>
+        <button type="button" class="copy-btn" data-copy="644115250@qq.com">复制链接</button>
+      </div>
+      <div class="card contact-card">
+        <h3>🐙 GitHub</h3>
+        <p class="contact-text">主页链接：<a href="https://github.com/hf1105" target="_blank" rel="noopener">https://github.com/hf1105</a></p>
+        <button type="button" class="copy-btn" data-copy="https://github.com/hf1105">复制链接</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>素材来源与隐私说明</h2>
+    <div class="card">
+      <ul class="plain">
+        <li>站点图片主要来自个人校园实践、课程实验和宣传设计材料；证书、成绩与荣誉证明仅作课程作业公开展示。</li>
+        <li>邮箱和 GitHub 主页为公开联系方式；留言表单仅保存访问者填写的姓名、邮箱和留言内容，不存储访问者密码或登录信息。</li>
+        <li>页面不包含本机绝对路径、聊天记录和第三方登录凭证；表单中的提交密钥用于接收留言，不等同于账号密码。</li>
+        <li>课程项目代码、实验报告和演示图均来自对应课程练习，公开发布时保留课程作业与素材来源说明。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>留言 / 反馈</h2>
+    <div class="card">
+      <p>填写下面表单，留言会发送到 644115250@qq.com。</p>
+
+      <form id="contactForm" class="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <input type="hidden" name="access_key" id="web3formsAccessKey" value="ab274f39-b2c0-4172-8996-935ed78c7bb3">
+        <input type="hidden" name="subject" value="个人网站留言">
+        <input type="hidden" name="from_name" value="胡菲的个人网站">
+        <input type="checkbox" name="botcheck" style="display: none;">
+
+        <div class="form-field">
+          <label for="visitorName">姓名</label>
+          <input id="visitorName" name="name" type="text" required placeholder="你的姓名">
+        </div>
+
+        <div class="form-field">
+          <label for="visitorEmail">邮箱</label>
+          <input id="visitorEmail" name="email" type="email" required placeholder="便于我回复你的邮箱">
+        </div>
+
+        <div class="form-field">
+          <label for="visitorMessage">留言内容</label>
+          <textarea id="visitorMessage" name="message" required placeholder="想交流的内容"></textarea>
+        </div>
+
+        <button class="btn" type="submit" id="contactSubmit">发送留言</button>
+        <p id="contactStatus" class="form-status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="card">
+      <p>想先了解我？</p>
+      <a class="btn ghost" href="index.html">回到首页</a>
+      <a class="btn ghost" href="about.html">个人介绍</a>
+      <a class="btn ghost" href="projects.html">项目作品</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="assets/cat-logo.svg" alt="">
+      <span>胡菲 的个人站</span>
+    </div>
+    <div class="footer-meta">
+      <div>© <span id="year">2026</span> 胡菲 · 个人网站</div>
+      <div class="quick">
+        <a href="index.html">首页</a>
+        <a href="about.html">介绍</a>
+        <a href="projects.html">项目</a>
+        <a href="contact.html">联系</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function () {
+    links.classList.toggle('open');
+  });
+
+  // 联系页：复制邮箱 / GitHub 链接
+  function legacyCopy(text) {
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) resolve(); else reject(new Error('copy failed'));
+    });
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () {
+        return legacyCopy(text);
+      });
+    }
+    return legacyCopy(text);
+  }
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy');
+      copyText(text).then(function () {
+        btn.textContent = '已复制';
+        btn.classList.add('copied');
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(function () {
+          btn.textContent = '复制链接';
+          btn.classList.remove('copied');
+        }, 1800);
+      }).catch(function () {
+        btn.textContent = '复制失败';
+        setTimeout(function () { btn.textContent = '复制链接'; }, 1800);
+      });
+    });
+  });
+
+  // 留言表单：Web3Forms 提交到个人邮箱
+  var contactForm = document.getElementById('contactForm');
+  var contactStatus = document.getElementById('contactStatus');
+  var contactSubmit = document.getElementById('contactSubmit');
+  var accessKeyInput = document.getElementById('web3formsAccessKey');
+
+  contactForm.addEventListener('submit', async function (event) {
+    event.preventDefault();
+    var accessKey = accessKeyInput.value.trim();
+    contactStatus.textContent = '';
+
+    if (!accessKey || accessKey.indexOf('REPLACE_WITH') === 0) {
+      contactStatus.textContent = '表单尚未完成配置：需要先填写 Web3Forms Access Key。';
+      contactStatus.className = 'form-status error';
+      return;
+    }
+
+    contactSubmit.disabled = true;
+    contactSubmit.textContent = '发送中...';
+
+    try {
+      var formData = new FormData(contactForm);
+      var response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: formData
+      });
+      var result = await response.json();
+
+      if (result.success) {
+        contactStatus.textContent = '留言已发送，感谢你的交流！';
+        contactStatus.className = 'form-status success';
+        contactForm.reset();
+      } else {
+        contactStatus.textContent = result.message || '发送失败，请稍后再试。';
+        contactStatus.className = 'form-status error';
+      }
+    } catch (error) {
+      contactStatus.textContent = '网络异常，留言没有发送成功，请稍后再试。';
+      contactStatus.className = 'form-status error';
+    } finally {
+      contactSubmit.disabled = false;
+      contactSubmit.textContent = '发送留言';
+    }
+  });
+</script>
+
+</body>
+</html>

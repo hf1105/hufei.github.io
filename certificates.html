@@ -1,0 +1,175 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>奖状与证书 · 个人网站</title>
+  <link rel="icon" href="assets/cat-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .certificate-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .certificate-figure {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .certificate-media {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      min-height: 300px;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .certificate-media img {
+      max-width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+    }
+    .certificate-figure figcaption {
+      margin-top: 12px;
+      color: var(--ink-soft);
+      font-size: .9rem;
+      line-height: 1.6;
+    }
+    @media (max-width: 760px) {
+      .certificate-gallery { grid-template-columns: 1fr; }
+      .certificate-media { min-height: 220px; }
+      .certificate-media img { max-height: 360px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="index.html">
+      <img class="brand-cat" src="assets/cat-logo.svg" alt="">
+      <span>胡菲 的个人站</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开菜单">☰ 菜单</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">首页</a></li>
+      <li><a class="active" href="about.html">介绍</a></li>
+      <li><a href="projects.html">项目</a></li>
+      <li><a href="contact.html">联系</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="btn btn--sm nav-cta" href="contact.html">联系我</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1>奖状与证书</h1>
+    <p>在校期间获得的考试证书、竞赛获奖、实践证明与荣誉证书。</p>
+  </section>
+
+  <section class="section">
+    <div class="certificate-gallery">
+      <figure class="certificate-figure">
+        <div class="certificate-media">
+          <img src="assets/images/certificates/ncre-python-level2.jpg" alt="全国计算机二级 Python 语言程序设计合格证书">
+        </div>
+        <figcaption>全国计算机二级（Python 语言程序设计）合格证书</figcaption>
+      </figure>
+
+      <figure class="certificate-figure">
+        <div class="certificate-media">
+          <img src="assets/images/certificates/excellent-volunteer.jpg" alt="优秀志愿者证书">
+        </div>
+        <figcaption>优秀志愿者证书</figcaption>
+      </figure>
+
+      <figure class="certificate-figure">
+        <div class="certificate-media">
+          <img src="assets/images/certificates/outstanding-member.jpg" alt="团委宣传部优秀部委荣誉证书">
+        </div>
+        <figcaption>团委宣传部“优秀部委”荣誉证书</figcaption>
+      </figure>
+
+      <figure class="certificate-figure">
+        <div class="certificate-media">
+          <img src="assets/images/certificates/innovation-competition.jpg" alt="中国国际大学生创新大赛二等奖获奖名单">
+        </div>
+        <figcaption>中国国际大学生创新大赛二等奖（获奖名单）</figcaption>
+      </figure>
+
+      <figure class="certificate-figure">
+        <div class="certificate-media">
+          <img src="assets/images/certificates/cet4-score.jpg" alt="大学英语四级成绩详情">
+        </div>
+        <figcaption>大学英语四级成绩详情</figcaption>
+      </figure>
+
+      <figure class="certificate-figure">
+        <div class="certificate-media">
+          <img src="assets/images/certificates/cet6-score.jpg" alt="大学英语六级成绩详情">
+        </div>
+        <figcaption>大学英语六级成绩详情</figcaption>
+      </figure>
+
+      <figure class="certificate-figure">
+        <div class="certificate-media">
+          <img src="assets/images/certificates/neccs-award.jpg" alt="全国大学生英语竞赛云南省赛区优秀奖证书">
+        </div>
+        <figcaption>全国大学生英语竞赛云南省赛区优秀奖</figcaption>
+      </figure>
+
+      <figure class="certificate-figure">
+        <div class="certificate-media">
+          <img src="assets/images/certificates/practice-appraisal.jpg" alt="返家乡社会实践实习鉴定证明">
+        </div>
+        <figcaption>“返家乡”社会实践实习鉴定证明</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <a class="btn ghost back-to-project" href="about.html">← 返回介绍页</a>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="assets/cat-logo.svg" alt="">
+      <span>胡菲 的个人站</span>
+    </div>
+    <div class="footer-meta">
+      <div>© <span id="year">2026</span> 胡菲 · 个人网站</div>
+      <div class="quick">
+        <a href="index.html">首页</a>
+        <a href="about.html">介绍</a>
+        <a href="projects.html">项目作品</a>
+        <a href="contact.html">联系</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function () {
+    links.classList.toggle('open');
+  });
+</script>
+
+</body>
+</html>

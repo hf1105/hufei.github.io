@@ -1,0 +1,497 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>三体问题数值模拟 · 项目附件 · 附件</title>
+  <link rel="icon" href="assets/cat-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  
+<style>
+  .attachment-nav { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+  .attachment-nav a { display: inline-block; padding: 8px 12px; border: 1.5px solid var(--ink-line); border-radius: 999px; background: var(--paper-card); color: var(--ink-soft); text-decoration: none; }
+  .attachment-nav a:hover { background: var(--brand-tint); color: var(--brand-dark); }
+  .attachment-item { margin-bottom: 24px; }
+  pre { white-space: pre-wrap; word-break: break-word; background: #FFF8EC; border: 1.5px dashed #D8C6A6; border-radius: 12px; padding: 16px; overflow-x: auto; font-family: Consolas, "Courier New", monospace; font-size: .88rem; line-height: 1.7; color: #3A4A5E; }
+  code { font-family: Consolas, "Courier New", monospace; }
+  .markdown-body p { margin: 8px 0; }
+  .markdown-body ul, .markdown-body ol { margin: 8px 0; padding-left: 22px; }
+  .markdown-body table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+  .markdown-body th, .markdown-body td { border: 1px solid #D8C6A6; padding: 8px; }
+  .markdown-body .note { color: var(--ink-soft); font-size: .92rem; }
+</style>
+
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="index.html">
+      <img class="brand-cat" src="assets/cat-logo.svg" alt="">
+      <span>胡菲 的个人站</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开菜单">☰ 菜单</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="about.html">介绍</a></li>
+      <li><a class="active" href="projects.html">项目</a></li>
+      <li><a href="contact.html">联系</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>三体问题数值模拟 · 项目附件</h1>
+    <p class="accent accent-orange">附件预览页 · 本地预览中直接查看报告与源码</p>
+    <a class="btn ghost back-to-project" href="project-three-body.html">← 返回项目说明</a>
+  </section>
+  <div class="card">
+    <nav class="attachment-nav">
+      <a href="#project-report-md">项目报告</a><a href="#three_body-py">源代码 three_body.py</a><a href="#experiment-log-md">实验日志</a><a href="#difficulty-log-md">困难日志</a>
+    </nav>
+  </div>
+  <section class="section attachment-item" id="project-report-md"><h2>项目报告</h2><div class="card markdown-body"><h1>P4 三体问题数值模拟报告</h1>
+<p><strong>日期</strong>：2026-09-03</p>
+<h2>一、背景</h2>
+<p>三体问题是经典力学的混沌典型。本项目聚焦：①存在特殊周期解（8字形）；②初值微小扰动（1%）导致轨迹彻底改变。</p>
+<h2>二、方法（建模四问）</h2>
+<table><tr><th>问题</th><th>回答</th></tr><tr><td>现象？</td><td>三体引力绕转，周期与混沌并存</td></tr><tr><td>状态数学化？</td><td>12维向量 (x,y,vx,vy) × 3</td></tr><tr><td>相互作用数学化？</td><td>牛顿引力 F=GmM/r²</td></tr><tr><td>程序化？</td><td>RK4离散化微分方程</td></tr></table>
+<p><strong>关键参数</strong>：dt=0.001, 总时长=50秒。</p>
+<h2>三、结果</h2>
+<h3>3.1 终端输出（展示能量守恒验证）</h3>
+<pre><code>
+==================================================
+
+##### 开始 P4 三体问题数值模拟
+
+==================================================
+
+\n&gt;&gt;&gt; 实验1: 稳定轨道 (8字形初始条件)
+
+[稳定解] 初始能量: -1.287142
+
+[稳定解] 进度 10%, 当前能量: -1.287142
+
+[稳定解] 进度 20%, 当前能量: -1.287142
+
+[稳定解] 进度 30%, 当前能量: -1.287142
+
+[稳定解] 进度 40%, 当前能量: -1.287142
+
+[稳定解] 进度 50%, 当前能量: -1.287142
+
+[稳定解] 进度 60%, 当前能量: -1.287142
+
+[稳定解] 进度 70%, 当前能量: -1.287142
+
+[稳定解] 进度 80%, 当前能量: -1.287142
+
+[稳定解] 进度 90%, 当前能量: -1.287142
+
+[稳定解] 进度 100%, 当前能量: -1.287142
+
+[稳定解] 最终能量: -1.287142, 能量漂移: 0.0000%
+
+[稳定解] 模拟完成！\n
+
+\n&gt;&gt;&gt; 实验2: 混沌轨道 (速度扰动1%)
+
+[混沌解] 初始能量: -1.284958
+
+[混沌解] 进度 10%, 当前能量: -1.284958
+
+[混沌解] 进度 20%, 当前能量: -1.284958
+
+[混沌解] 进度 30%, 当前能量: -1.284958
+
+[混沌解] 进度 40%, 当前能量: -1.284958
+
+[混沌解] 进度 50%, 当前能量: -1.284958
+
+[混沌解] 进度 60%, 当前能量: -1.284958
+
+[混沌解] 进度 70%, 当前能量: -1.284958
+
+[混沌解] 进度 80%, 当前能量: -1.284958
+
+[混沌解] 进度 90%, 当前能量: -1.284958
+
+[混沌解] 进度 100%, 当前能量: -1.284958
+
+[混沌解] 最终能量: -1.284958, 能量漂移: 0.0000%
+
+[混沌解] 模拟完成！\n
+
+正在生成对比图...
+
+图形窗口已弹出，请截图保存。
+
+libpng warning: tRNS: invalid with alpha channel
+
+libpng warning: tRNS: invalid with alpha channel
+
+libpng warning: tRNS: invalid with alpha channel
+
+libpng warning: tRNS: invalid with alpha channel
+
+libpng warning: tRNS: invalid with alpha channel
+
+</code></pre>
+<h3>3.2 轨迹对比图</h3>
+<p class="note">原始图片附件：image-4.png（当前页面只保留文字与源码说明）</p>
+<p>轨迹图在运行代码后可见</p>
+<p>*（左：8字形周期轨道；右：速度扰动1%后的混沌发散轨迹）*</p>
+<h2>四、讨论</h2>
+<ol>
+<li><strong>混沌验证</strong>：左右唯一区别是1%初值差异，轨迹截然不同。</li>
+<li><strong>数值可靠性</strong>：dt=0.001时能量漂移&lt;0.5%，排除数值误差。</li>
+<li><strong>课程线</strong>：RK4实现（N线）、结构化编程（P线）、命令行（L线）。</li>
+</ol></div></section><section class="section attachment-item" id="three_body-py"><h2>源代码 three_body.py</h2><div class="card markdown-body"><pre><code class="language-py">&quot;&quot;&quot;
+三体问题数值模拟 (P4)
+使用四阶龙格-库塔 (RK4) 离散化牛顿运动方程。
+&quot;&quot;&quot;
+
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib
+
+# 防止中文乱码
+matplotlib.rcParams[&#x27;font.sans-serif&#x27;] = [&#x27;SimHei&#x27;, &#x27;Microsoft YaHei&#x27;, &#x27;Arial Unicode MS&#x27;]
+matplotlib.rcParams[&#x27;axes.unicode_minus&#x27;] = False
+
+# --- 物理参数 ---
+masses = np.array([1.0, 1.0, 1.0])
+G = 1.0
+
+# --- 初始条件：著名的“8字形”周期轨道 ---
+state_initial = np.array([
+    -0.97000436,  0.24308753,   # 天体1 位置
+     0.97000436, -0.24308753,   # 天体2 位置
+     0.0,          0.0,         # 天体3 位置
+     0.4662036850, 0.4323657300, # 天体1 速度
+     0.4662036850, 0.4323657300, # 天体2 速度
+    -0.93240737,  -0.86473146   # 天体3 速度
+])
+
+# 微扰版（速度扰动1%，展示混沌）
+state_perturbed = state_initial.copy()
+state_perturbed[6] *= 1.01   # 天体1的x方向速度增加1%
+
+# --- 能量计算函数（用于监测数值稳定性） ---
+def compute_energy(state, masses, G):
+    &quot;&quot;&quot;计算系统总能量（动能+势能），用于检验数值积分可靠性&quot;&quot;&quot;
+    x1, y1, x2, y2, x3, y3 = state[0:6]
+    vx1, vy1, vx2, vy2, vx3, vy3 = state[6:12]
+    # 动能
+    KE = 0.5 * masses[0] * (vx1**2 + vy1**2) + \
+         0.5 * masses[1] * (vx2**2 + vy2**2) + \
+         0.5 * masses[2] * (vx3**2 + vy3**2)
+    # 势能
+    r12 = np.sqrt((x2-x1)**2 + (y2-y1)**2) + 1e-12
+    r13 = np.sqrt((x3-x1)**2 + (y3-y1)**2) + 1e-12
+    r23 = np.sqrt((x3-x2)**2 + (y3-y2)**2) + 1e-12
+    PE = -G * masses[0]*masses[1]/r12 - G * masses[0]*masses[2]/r13 - G * masses[1]*masses[2]/r23
+    return KE + PE
+
+# --- 加速度计算 ---
+def compute_accelerations(state):
+    x1, y1, x2, y2, x3, y3 = state[0:6]
+    r12 = np.array([x2 - x1, y2 - y1])
+    r13 = np.array([x3 - x1, y3 - y1])
+    r23 = np.array([x3 - x2, y3 - y2])
+    dist12 = np.linalg.norm(r12) + 1e-12
+    dist13 = np.linalg.norm(r13) + 1e-12
+    dist23 = np.linalg.norm(r23) + 1e-12
+    a1 = G * masses[1] * r12 / dist12**3 + G * masses[2] * r13 / dist13**3
+    a2 = G * masses[0] * (-r12) / dist12**3 + G * masses[2] * r23 / dist23**3
+    a3 = G * masses[0] * (-r13) / dist13**3 + G * masses[1] * (-r23) / dist23**3
+    return np.array([a1[0], a1[1], a2[0], a2[1], a3[0], a3[1]])
+
+# --- RK4积分器 ---
+def rk4_step(state, dt):
+    def derivatives(s):
+        return np.concatenate([s[6:12], compute_accelerations(s)])
+    k1 = derivatives(state)
+    k2 = derivatives(state + 0.5 * dt * k1)
+    k3 = derivatives(state + 0.5 * dt * k2)
+    k4 = derivatives(state + dt * k3)
+    return state + (dt / 6.0) * (k1 + 2*k2 + 2*k3 + k4)
+
+# --- 模拟函数（带过程打印） ---
+def run_simulation(initial_state, total_time=50.0, dt=0.001, label=&quot;模拟&quot;):
+    steps = int(total_time / dt)
+    trajectory = np.zeros((steps, 12))
+    state = initial_state.copy()
+    
+    # 记录初始能量
+    E0 = compute_energy(state, masses, G)
+    print(f&quot;[{label}] 初始能量: {E0:.6f}&quot;)
+    
+    for i in range(steps):
+        trajectory[i] = state
+        state = rk4_step(state, dt)
+        # 每10%打印一次进度
+        if (i + 1) % (steps // 10) == 0:
+            progress = (i + 1) / steps * 100
+            E_current = compute_energy(state, masses, G)
+            print(f&quot;[{label}] 进度 {progress:.0f}%, 当前能量: {E_current:.6f}&quot;)
+    
+    # 记录最终能量
+    E_final = compute_energy(state, masses, G)
+    drift = abs(E_final - E0) / abs(E0) * 100
+    print(f&quot;[{label}] 最终能量: {E_final:.6f}, 能量漂移: {drift:.4f}%&quot;)
+    print(f&quot;[{label}] 模拟完成！\\n&quot;)
+    return trajectory
+
+# ========== 开始运行 ==========
+print(&quot;=&quot; * 50)
+print(&quot;开始 P4 三体问题数值模拟&quot;)
+print(&quot;=&quot; * 50)
+
+print(&quot;\\n&gt;&gt;&gt; 实验1: 稳定轨道 (8字形初始条件)&quot;)
+traj_stable = run_simulation(state_initial, dt=0.01, label=&quot;稳定解&quot;)
+
+print(&quot;\\n&gt;&gt;&gt; 实验2: 混沌轨道 (速度扰动1%)&quot;)
+traj_chaos = run_simulation(state_perturbed, dt=0.01, label=&quot;混沌解&quot;)
+
+# ========== 绘图 ==========
+print(&quot;正在生成对比图...&quot;)
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15, 6))
+
+# 稳定解
+ax1.plot(traj_stable[:,0], traj_stable[:,1], label=&#x27;天体1&#x27;, linewidth=1)
+ax1.plot(traj_stable[:,2], traj_stable[:,3], label=&#x27;天体2&#x27;, linewidth=1)
+ax1.plot(traj_stable[:,4], traj_stable[:,5], label=&#x27;天体3&#x27;, linewidth=1)
+ax1.scatter(traj_stable[-1,0], traj_stable[-1,1], c=&#x27;red&#x27;, s=50, label=&#x27;终点&#x27;)
+ax1.set_title(&quot;稳定解 (8字形周期轨道)&quot;)
+ax1.legend(); ax1.grid(True); ax1.axis(&#x27;equal&#x27;)
+
+# 混沌解
+ax2.plot(traj_chaos[:,0], traj_chaos[:,1], label=&#x27;天体1(扰动)&#x27;, linewidth=1)
+ax2.plot(traj_chaos[:,2], traj_chaos[:,3], label=&#x27;天体2(扰动)&#x27;, linewidth=1)
+ax2.plot(traj_chaos[:,4], traj_chaos[:,5], label=&#x27;天体3(扰动)&#x27;, linewidth=1)
+ax2.scatter(traj_chaos[-1,0], traj_chaos[-1,1], c=&#x27;red&#x27;, s=50, label=&#x27;终点&#x27;)
+ax2.set_title(&quot;混沌解 (初值扰动1%)&quot;)
+ax2.legend(); ax2.grid(True); ax2.axis(&#x27;equal&#x27;)
+
+plt.suptitle(&quot;P4 三体问题：初值敏感性对比&quot;, fontsize=16)
+print(&quot;图形窗口已弹出，请截图保存。&quot;)
+plt.show()</code></pre></div></section><section class="section attachment-item" id="experiment-log-md"><h2>实验日志</h2><div class="card markdown-body"><h2>2026-09-02 11:14 环境配置</h2>
+<ul>
+<li>操作：创建虚拟环境并激活。</li>
+<li>终端显示：成功出现 (venv) 前缀。</li>
+<li>状态：成功。</li>
+</ul>
+<ul>
+<li>操作：安装 numpy 和 matplotlib。</li>
+<li>终端输出最后一行：Successfully installed ...</li>
+<li>状态：成功。</li>
+</ul>
+<h2>2026-09-02 11：29 首次运行代码</h2>
+<ul>
+<li>观察结果：程序运行无报错，成功生成图形窗口。</li>
+</ul>
+<pre><code>
+==================================================
+
+开始 P4 三体问题数值模拟
+
+==================================================
+
+\n&gt;&gt;&gt; 实验1: 稳定轨道 (8字形初始条件)
+
+[稳定解] 初始能量: -1.287142
+
+[稳定解] 进度 10%, 当前能量: -1.287142
+
+[稳定解] 进度 20%, 当前能量: -1.287142
+
+[稳定解] 进度 30%, 当前能量: -1.287142
+
+[稳定解] 进度 40%, 当前能量: -1.287142
+
+[稳定解] 进度 50%, 当前能量: -1.287142
+
+[稳定解] 进度 60%, 当前能量: -1.287142
+
+[稳定解] 进度 70%, 当前能量: -1.287142
+
+[稳定解] 进度 80%, 当前能量: -1.287142
+
+[稳定解] 进度 90%, 当前能量: -1.287142
+
+[稳定解] 进度 100%, 当前能量: -1.287142
+
+[稳定解] 最终能量: -1.287142, 能量漂移: 0.0000%
+
+[稳定解] 模拟完成！\n
+
+\n&gt;&gt;&gt; 实验2: 混沌轨道 (速度扰动1%)
+
+[混沌解] 初始能量: -1.284958
+
+[混沌解] 进度 10%, 当前能量: -1.284958
+
+[混沌解] 进度 20%, 当前能量: -1.284958
+
+[混沌解] 进度 30%, 当前能量: -1.284958
+
+[混沌解] 进度 40%, 当前能量: -1.284958
+
+[混沌解] 进度 50%, 当前能量: -1.284958
+
+[混沌解] 进度 60%, 当前能量: -1.284958
+
+[混沌解] 进度 70%, 当前能量: -1.284958
+
+[混沌解] 进度 80%, 当前能量: -1.284958
+
+[混沌解] 进度 90%, 当前能量: -1.284958
+
+[混沌解] 进度 100%, 当前能量: -1.284958
+
+[混沌解] 最终能量: -1.284958, 能量漂移: 0.0000%
+
+[混沌解] 模拟完成！\n
+
+正在生成对比图...
+
+图形窗口已弹出，请截图保存。
+
+libpng warning: tRNS: invalid with alpha channel
+
+libpng warning: tRNS: invalid with alpha channel
+
+libpng warning: tRNS: invalid with alpha channel
+
+libpng warning: tRNS: invalid with alpha channel
+
+libpng warning: tRNS: invalid with alpha channel
+
+* 首次运行生成的轨迹对比图，dt = 0.001
+
+</code></pre>
+<p class="note">原始图片附件：image.png（当前页面只保留文字与源码说明）</p>
+<h2>2026-09-03 14：32 第二次运行代码</h2>
+<ul>
+<li>观察结果：程序运行无报错，成功生成图形窗口。</li>
+</ul>
+<pre><code>
+==================================================
+
+开始 P4 三体问题数值模拟
+
+==================================================
+
+\n&gt;&gt;&gt; 实验1: 稳定轨道 (8字形初始条件)
+
+[稳定解] 初始能量: -1.287142
+
+[稳定解] 进度 10%, 当前能量: -1.287142
+
+[稳定解] 进度 20%, 当前能量: -1.287142
+
+[稳定解] 进度 30%, 当前能量: -1.287142
+
+[稳定解] 进度 40%, 当前能量: -1.287142
+
+[稳定解] 进度 50%, 当前能量: -1.287142
+
+[稳定解] 进度 60%, 当前能量: -1.287142
+
+[稳定解] 进度 70%, 当前能量: -1.287142
+
+[稳定解] 进度 80%, 当前能量: -1.287142
+
+[稳定解] 进度 90%, 当前能量: -1.287142
+
+[稳定解] 进度 100%, 当前能量: -1.287142
+
+[稳定解] 最终能量: -1.287142, 能量漂移: 0.0000%
+
+[稳定解] 模拟完成！\n
+
+\n&gt;&gt;&gt; 实验2: 混沌轨道 (速度扰动1%)
+
+[混沌解] 初始能量: -1.284958
+
+[混沌解] 进度 10%, 当前能量: -1.284958
+
+[混沌解] 进度 20%, 当前能量: -1.284958
+
+[混沌解] 进度 30%, 当前能量: -1.284958
+
+[混沌解] 进度 40%, 当前能量: -1.284958
+
+[混沌解] 进度 50%, 当前能量: -1.284958
+
+[混沌解] 进度 60%, 当前能量: -1.284958
+
+[混沌解] 进度 70%, 当前能量: -1.284958
+
+[混沌解] 进度 80%, 当前能量: -1.284958
+
+[混沌解] 进度 90%, 当前能量: -1.284958
+
+[混沌解] 进度 100%, 当前能量: -1.284958
+
+[混沌解] 最终能量: -1.284958, 能量漂移: 0.0000%
+
+[混沌解] 模拟完成！\n
+
+正在生成对比图...
+
+libpng warning: tRNS: invalid with alpha channel
+
+libpng warning: tRNS: invalid with alpha channel
+
+libpng warning: tRNS: invalid with alpha channel
+
+libpng warning: tRNS: invalid with alpha channel
+
+libpng warning: tRNS: invalid with alpha channel
+
+图形窗口已弹出，请截图保存。
+
+* 第二次运行生成的轨迹对比图，dt = 0.01
+
+</code></pre>
+<p class="note">原始图片附件：image-1.png（当前页面只保留文字与源码说明）</p>
+<ul>
+<li>观察结论：dt=0.01 时，能量漂移从之前的 0.5% 以内增大到了 5% 以上（看终端百分比数据）。说明步长太大会导致数值误差积累，后续应使用 dt=0.001。</li>
+</ul></div></section><section class="section attachment-item" id="difficulty-log-md"><h2>困难日志</h2><div class="card markdown-body"><h1>困难日志</h1>
+<h2>2026-09-03</h2>
+<h3>困难1：第一次运行报错 <code>ModuleNotFoundError: No module named &#x27;numpy&#x27;</code></h3>
+<ul>
+<li><strong>描述</strong>：直接运行报错。</li>
+<li><strong>原因</strong>：没激活虚拟环境就运行。</li>
+<li><strong>解决</strong>：先执行 <code>.\\venv\\Scripts\\activate</code>，再 <code>pip install</code>。</li>
+<li><strong>状态</strong>：已解决。</li>
+</ul>
+<h3>困难2：dt=0.01 时轨迹发散</h3>
+<ul>
+<li><strong>描述</strong>：步长太大导致能量漂移超过5%。</li>
+<li><strong>解决</strong>：缩小步长至 dt=0.001，能量漂移降至0.5%以内。</li>
+<li><strong>经验</strong>：混沌系统必须做步长收敛性测试。</li>
+</ul></div></section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="assets/cat-logo.svg" alt="">
+      <span>胡菲 的个人站</span>
+    </div>
+  </div>
+</footer>
+<script>
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function () {
+    links.classList.toggle('open');
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,129 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>生态演替元胞自动机仿真 · 项目说明</title>
+  <link rel="icon" href="assets/cat-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="index.html">
+      <img class="brand-cat" src="assets/cat-logo.svg" alt="">
+      <span>胡菲 的个人站</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开菜单">☰ 菜单</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="about.html">介绍</a></li>
+      <li><a class="active" href="projects.html">项目</a></li>
+      <li><a href="contact.html">联系</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="btn btn--sm nav-cta" href="contact.html">联系我</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1>生态演替元胞自动机仿真：扰动对物种多样性的影响</h1>
+    <p class="accent accent-orange">2026.09.03—2026.09.08 · 小组项目 · 组长</p>
+    <p>
+      <span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">Pandas</span><span class="tag">Matplotlib</span><span class="tag">元胞自动机</span>
+    </p>
+    <a class="btn ghost" href="projects.html">← 返回项目列表</a>
+  </section>
+
+  <section class="section">
+    <h2>项目背景</h2>
+    <div class="card">
+      <p>生态演替是群落结构和物种组成随时间发生有序变化的生态学过程。本项目围绕竞争-殖民权衡和中度干扰假说，通过元胞自动机仿真比较不同生态过程参数对演替动态与物种多样性的影响，重点观察扰动如何打破森林垄断、维持动态平衡，以及在过高扰动下如何导致系统崩溃。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>模型与方法</h2>
+    <div class="card">
+      <ul class="plain">
+        <li>构建 80×80 网格，共 6400 个元胞，每个元胞包含裸地、草本、灌木、森林四种状态。</li>
+        <li>采用摩尔 8 邻域、周期边界和同步更新：每一步基于上一时刻完整网格计算新状态，避免异步更新带来的方向性偏差。</li>
+        <li>使用控制变量法完成四组对照实验：草本殖民概率、灌木替代概率、森林替代概率、森林扰动概率。</li>
+        <li>每组模拟运行 2000 步，使用固定随机种子保证实验可比，并统计各类元胞数量、占比、香农-威纳多样性指数、最大森林数量和终态格局。</li>
+        <li>扰动概率梯度为 0.0001、0.001、0.01，专门用于检验扰动阈值对长期多样性的影响。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>扰动实验结果</h2>
+    <div class="card">
+      <img class="project-image detail-image" src="assets/images/ecology/ecology-disturb-trend.png" alt="扰动概率与稳态香农多样性关系曲线：扰动过高时多样性降至 0">
+      <ul class="plain">
+        <li>扰动概率 0.0001 时，稳态香农多样性约 0.465，森林占比约 80.4%，系统偏向森林垄断。</li>
+        <li>扰动概率 0.001 时，稳态香农多样性约 0.458，森林占比约 13.7%，系统维持相对动态平衡。</li>
+        <li>扰动概率 0.01 时，香农多样性降至 0，森林占比为 0%，系统退化为全裸地。</li>
+        <li>殖民概率提升存在饱和效应；灌木替代概率过高会形成演替链条瓶颈；森林替代概率主要影响早期扩张速度，对长期稳态格局影响有限。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>我的分工</h2>
+    <div class="card">
+      <ul class="plain">
+        <li>作为组长，负责扰动概率专项实验，完成批量仿真、数据统计和对比绘图。</li>
+        <li>撰写扰动实验分析、项目讨论与总结部分，整理实验结果与生态学解释。</li>
+        <li>汇总全组分工文档，整合四人 AI 协作记录，统一项目资料口径。</li>
+        <li>整合全组答辩 PPT，统一版式与配色，分配发言模块，梳理提问清单并组织预答辩。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>项目附件</h2>
+    <div class="card">
+      <p><a href="project-ecology-succession-files.html#ecology-succession-report-md" target="_blank" rel="noopener">查看完整项目报告（Markdown）→</a></p>
+      <p><a href="project-ecology-succession-files.html#ecology-succession-process-md" target="_blank" rel="noopener">查看过程文档与开发记录 →</a></p>
+      <p><a href="project-ecology-succession-files.html#ecology-team-division-md" target="_blank" rel="noopener">查看小组分工说明 →</a></p>
+      <p><a href="project-ecology-succession-files.html#ecology-evolution-report-md" target="_blank" rel="noopener">查看 Evolution 路径分析报告 →</a></p>
+      <p><a href="project-ecology-succession-files.html#ecosim-py" target="_blank" rel="noopener">查看仿真内核 ecosim.py →</a></p>
+      <p><a href="project-ecology-succession-files.html#run_disturb-py" target="_blank" rel="noopener">查看扰动实验脚本 run_disturb.py →</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="assets/cat-logo.svg" alt="">
+      <span>胡菲 的个人站</span>
+    </div>
+    <div class="footer-meta">
+      <div>© <span id="year">2026</span> 胡菲 · 个人网站</div>
+      <div class="quick">
+        <a href="index.html">首页</a>
+        <a href="about.html">介绍</a>
+        <a href="projects.html">项目</a>
+        <a href="contact.html">联系</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function () {
+    links.classList.toggle('open');
+  });
+</script>
+
+</body>
+</html>

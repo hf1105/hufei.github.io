@@ -1,0 +1,146 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>项目作品 · 个人网站</title>
+  <link rel="icon" href="assets/cat-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="index.html">
+      <img class="brand-cat" src="assets/cat-logo.svg" alt="">
+      <span>胡菲 的个人站</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开菜单">☰ 菜单</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="about.html">介绍</a></li>
+      <li><a class="active" href="projects.html">项目</a></li>
+      <li><a href="contact.html">联系</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="btn btn--sm nav-cta" href="contact.html">联系我</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1>项目作品</h1>
+    <p class="accent accent-orange">这里展示我参与或独立完成的项目与作品说明。点击每个项目可查看对应的详细介绍。</p>
+  </section>
+
+  <section class="section">
+    <h2>作品列表</h2>
+    <div class="grid">
+
+      <div class="card">
+        <h3>三体问题数值模拟：周期轨道与混沌敏感性对比</h3>
+        <!-- 轨迹图：本地图片 assets/images/three-body/three-body-trajectory.png -->
+        <img class="project-image" src="assets/images/three-body/three-body-trajectory.png" alt="三体问题轨迹对比图：左侧为 8 字形周期轨道，右侧为初值扰动 1% 后的混沌轨迹">
+        <p><strong>时间：</strong>2026.09.02—2026.09.03</p>
+        <p><strong>简介：</strong>基于牛顿万有引力建立三体运动模型，使用四阶龙格 - 库塔（RK4）方法离散微分方程，模拟 8 字形周期轨道；再对天体速度施加 1% 扰动，对比初值微小差异导致的轨迹发散。</p>
+        <p><strong>我负责：</strong>完成环境配置、Python 建模、RK4 求解、轨迹对比绘图与实验记录；通过能量漂移检查数值稳定性，并对比不同时间步长下的模拟结果。</p>
+        <span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span><span class="tag">数值模拟</span>
+        <p><a href="project-three-body.html">查看项目说明 →</a></p>
+      </div>
+
+      <div class="card">
+        <h3>生态演替元胞自动机仿真：扰动对物种多样性的影响</h3>
+        <!-- 扰动概率对比图：本地图片 assets/images/ecology/ecology-disturb-trend.png -->
+        <img class="project-image" src="assets/images/ecology/ecology-disturb-trend.png" alt="扰动概率与稳态香农多样性关系曲线：扰动过高时多样性降至 0">
+        <p><strong>时间：</strong>2026.09.03—2026.09.08</p>
+        <p><strong>简介：</strong>基于 80×80 摩尔 8 邻域元胞自动机模拟裸地、草本、灌木、森林的演替过程，通过四组控制变量实验比较殖民概率、替代概率与扰动概率对森林占比和香农多样性的影响。</p>
+        <p><strong>我负责：</strong>担任小组组长，负责扰动概率专项实验、数据分析与对比绘图；撰写扰动实验分析与项目讨论总结；汇总全组文档和 AI 协作记录；整合答辩 PPT，统筹发言分工与预答辩。</p>
+        <span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">Pandas</span><span class="tag">Matplotlib</span><span class="tag">元胞自动机</span>
+        <p><a href="project-ecology-succession.html">查看项目说明 →</a></p>
+      </div>
+
+      <div class="card">
+        <h3>格子与图中游走：数组与链表格子的随机行走实验</h3>
+        <!-- 地形等高线图：本地图片 assets/images/lattice/lattice-center-distance-contour.png -->
+        <img class="project-image" src="assets/images/lattice/lattice-center-distance-contour.png" alt="按到中心距离排序的地形等高线图：红色折线为从中心出发的随机行走路径">
+        <p><strong>时间：</strong>2026.09.30</p>
+        <p><strong>简介：</strong>在 101×101 格子上实现四种地势分布、局域/全局粗糙度统计和温度模型随机行走；先用静态数组实现格点与邻域访问，再用四向指针链表实现节点建链、BFS 遍历与行走，Python 通过 ctypes 调用 C 核心并绘制地形图与等高线路径。</p>
+        <p><strong>我负责：</strong>完成两个检查点的 C 核心代码、ctypes 接口对接、Python 绘图脚本与结果记录；实现链表节点四向连接、数组到链表地势转换、中心入口 BFS 遍历和随机行走。</p>
+        <span class="tag">C</span><span class="tag">Python</span><span class="tag">ctypes</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span><span class="tag">数据结构</span>
+        <p><a href="project-lattice-walk.html">查看项目说明 →</a></p>
+      </div>
+
+      <div class="card">
+        <h3>Numpy 综合实验：Iris 统计分析、蒙特卡罗模拟与矩阵运算</h3>
+        <!-- 最小二乘拟合图：本地图片 assets/images/numpy/numpy-iris-least-squares.png -->
+        <img class="project-image" src="assets/images/numpy/numpy-iris-least-squares.png" alt="最小二乘法拟合花瓣长度与花瓣宽度：散点沿红色回归直线分布，决定系数 R² 为 0.9271">
+        <p><strong>时间：</strong>2026.10.18</p>
+        <p><strong>简介：</strong>基于 Iris 数据集完成属性统计、相关性分析和分布可视化；用蒙特卡罗方法估计 π 与积分，实现矩阵转置、乘法、行列式、逆矩阵、特征值和逆序数统计，并完成彩色图到灰度图、二值图的 ndarray 转换。</p>
+        <p><strong>我负责：</strong>独立完成数据读取、统计计算、随机模拟、矩阵与图像处理代码、绘图脚本、结果记录和实验报告整理。</p>
+        <span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span><span class="tag">scikit-learn</span><span class="tag">PIL</span><span class="tag">数据统计</span>
+        <p><a href="project-numpy-analysis.html">查看项目说明 →</a></p>
+      </div>
+
+      <div class="card project-card--wide">
+        <div class="wide-card">
+          <div class="wide-card-media">
+            <!-- 项目预览图：本地图片 assets/images/big-data/big-data-website.jpg -->
+            <img class="project-image" src="assets/images/big-data/big-data-website.jpg" alt="大数据主题展示网站：数据大屏与智慧应用场景预览">
+          </div>
+          <div class="wide-card-info">
+            <h3>数智赋能：大数据如何改变现代城市生活</h3>
+            <p><strong>时间：</strong>2026.11.27-2026.12.4</p>
+            <p><strong>简介：</strong>多页面静态展示网站，围绕大数据在城市交通、环境、医疗和公共服务中的应用展开，依次介绍数据采集、存储、分析、可视化流程，并讨论隐私合规、技术伦理与未来趋势。</p>
+            <p><strong>我负责：</strong>使用 HTML/CSS 完成多页面结构、导航切换、章节排版和素材整理，制作概览、技术篇、应用篇、展望篇四个页面。</p>
+          </div>
+        </div>
+        <div class="wide-card-footer">
+          <div class="wide-card-tags">
+            <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">静态网页</span><span class="tag">大数据展示</span><span class="tag">响应式布局</span>
+          </div>
+          <a href="project-big-data.html">打开网站 →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="card">
+      <p>以上就是我的作品。想进一步交流？可以通过联系页找到我。</p>
+      <a class="btn" href="contact.html">联系我</a>
+      <a class="btn ghost" href="about.html">了解我的经历</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="assets/cat-logo.svg" alt="">
+      <span>胡菲 的个人站</span>
+    </div>
+    <div class="footer-meta">
+      <div>© <span id="year">2026</span> 胡菲 · 个人网站</div>
+      <div class="quick">
+        <a href="index.html">首页</a>
+        <a href="about.html">介绍</a>
+        <a href="projects.html">项目</a>
+        <a href="contact.html">联系</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function () {
+    links.classList.toggle('open');
+  });
+</script>
+
+</body></html>

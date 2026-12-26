@@ -1,0 +1,455 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="assets/cat-logo.svg" type="image/svg+xml">
+  <title>技术篇 · 数据如何被处理 · 数智赋能</title>
+  <style>
+    :root {
+      --navy: #1E3A8A;
+      --cyan: #06B6D4;
+      --ink: #1F2937;
+      --muted: #64748B;
+      --bg: #F5F8FC;
+      --card: #FFFFFF;
+      --line: #E3EAF6;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.75;
+    }
+    a { color: var(--cyan); }
+    .page-bg {
+      position: fixed; inset: 0; z-index: 0;
+      background-color: #F4F7FB;
+      background-size: cover; background-position: center; background-repeat: no-repeat;
+    }
+    .page-bg::after {
+      content: ""; position: absolute; inset: 0;
+      background: rgba(255, 255, 255, 0.75);
+    }
+    main, footer.site-footer { position: relative; z-index: 1; }
+
+    .site-header { background: var(--navy); position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 14px rgba(15, 35, 90, .18); }
+    .nav-wrap {
+      max-width: 1100px; margin: 0 auto; padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .nav-brand { color: #fff; font-weight: 700; font-size: 1.02rem; text-decoration: none; letter-spacing: .5px; }
+    .site-nav { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .site-nav a {
+      color: #DCE8FF; text-decoration: none; padding: 8px 14px; border-radius: 8px;
+      font-size: .95rem; transition: background .2s, color .2s;
+    }
+    .site-nav a:hover { background: rgba(255, 255, 255, .14); color: #fff; }
+    .site-nav a.active { background: var(--cyan); color: #08213F; font-weight: 700; }
+    .nav-toggle {
+      display: none; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .25);
+      color: #fff; font-size: 1.25rem; line-height: 1; padding: 7px 12px; border-radius: 8px; cursor: pointer;
+    }
+    .page-indicator {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.82rem;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 40px 20px 56px; }
+    .section-title {
+      font-size: 1.85rem; font-weight: 800; color: var(--navy); margin: 0 0 6px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .section-title::before {
+      content: ""; width: 8px; height: 28px; border-radius: 4px;
+      background: linear-gradient(var(--cyan), var(--navy));
+    }
+    .section-sub { color: var(--muted); margin: 0 0 32px 20px; max-width: 760px; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px;
+      box-shadow: 0 6px 20px rgba(30, 58, 138, .08);
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(30, 58, 138, .14); }
+
+    .flow {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+      column-gap: 12px;
+      row-gap: 24px;
+      align-items: stretch;
+    }
+    .card.step {
+      display: flex;
+      flex-direction: column;
+      padding: 20px 16px;
+    }
+    .step-img {
+      width: 100%; height: 160px; object-fit: cover; object-position: center;
+      border-radius: 10px; display: block; flex: 0 0 auto; margin: 0 0 10px;
+    }
+    .step-caption {
+      flex: 0 0 auto;
+      width: 100%; white-space: nowrap; overflow: visible;
+      font-size: 12px; line-height: 1.4; color: #9FB6CF; text-align: left;
+      margin: 0 0 12px;
+    }
+    .step-icon { color: var(--cyan); display: inline-flex; align-items: center; flex: 0 0 auto; }
+    .step-num {
+      flex: 0 0 auto;
+      display: inline-block; color: #7FD8EC; font-weight: 800; font-size: 13px; margin-bottom: 6px;
+    }
+    .step h3 {
+      flex: 0 0 auto;
+      margin: 0 0 12px; color: #FFFFFF; font-size: 18px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .step-desc {
+      flex: 1 1 auto;
+      margin: 0 0 4px; color: #D6E4F2; font-size: 14px; line-height: 1.6;
+    }
+    .flow-arrow {
+      align-self: center; justify-self: center;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--cyan); font-size: 1.6rem; font-weight: 700;
+    }
+    .chips {
+      flex: 0 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .chip {
+      background: rgba(6, 182, 212, 0.12); color: #7FD8EC; border-radius: 6px;
+      padding: 6px 12px; font-size: 13px; font-weight: 400; text-align: left;
+    }
+
+    .tech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+    .tech-grid h3 { margin: 0 0 8px; color: var(--navy); font-size: 1.1rem; }
+    .tech-grid p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+    .summary {
+      margin-top: 40px; padding: 28px 24px; border-radius: 16px;
+      background: var(--navy); color: #EAF1FF; font-weight: 600;
+      border-left: 6px solid var(--cyan);
+    }
+
+    footer.site-footer { background: var(--navy); color: #C9D8F5; text-align: center; padding: 24px 20px; font-size: .92rem; }
+    .footer-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 12px; }
+    .footer-nav a { color: #A9C8FF; text-decoration: none; }
+    .footer-nav a:hover { color: #fff; text-decoration: underline; }
+    .next-btn {
+      position: fixed; right: 24px; bottom: 24px; z-index: 60;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--cyan); color: #08213F; padding: 12px 20px;
+      border-radius: 999px; text-decoration: none; font-weight: 600;
+      box-shadow: 0 10px 26px rgba(6, 182, 212, .35);
+      transition: background .2s, transform .2s;
+    }
+    .next-btn:hover { background: #0AA2C4; transform: translateY(-2px); }
+    .prev-btn {
+      position: fixed; left: 24px; bottom: 24px; z-index: 60;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--cyan); color: #08213F; padding: 12px 20px;
+      border-radius: 999px; text-decoration: none; font-weight: 600;
+      box-shadow: 0 10px 26px rgba(6, 182, 212, .35);
+      transition: background .2s, transform .2s;
+    }
+    .prev-btn:hover { background: #0AA2C4; transform: translateY(-2px); }
+
+    @media (max-width: 1024px) {
+      .flow { grid-template-columns: repeat(2, 1fr); column-gap: 24px; }
+      .flow-arrow { display: none; }
+    }
+    @media (max-width: 768px) {
+      .nav-toggle { display: block; }
+      .site-nav { display: none; width: 100%; flex-direction: column; align-items: stretch; }
+      .site-nav.open { display: flex; }
+      .site-nav a { text-align: center; }
+      .flow { grid-template-columns: 1fr; }
+      .chips { grid-template-columns: 1fr; }
+      .flow-arrow { display: flex; transform: rotate(90deg); justify-content: center; padding: 4px 0; }
+    }
+    /* ==== 暗色主题统一覆盖 ==== */
+    :root {
+      --bg: #0B1E3F;
+      --card: rgba(255, 255, 255, 0.06);
+      --ink: #F2F7FC;
+      --muted: #B9CBE0;
+      --line: rgba(255, 255, 255, 0.12);
+    }
+    body { background: #0B1E3F; color: #F2F7FC; }
+    .page-bg {
+      background-color: #0B1E3F;
+      background-image: url('assets/images/big-data/dark-bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .page-bg::after { background: rgba(8, 22, 48, 0.55); }
+    .site-header { background: rgba(14, 37, 77, 0.88); }
+    .nav-brand { color: #F2F7FC; }
+    .site-nav a { color: #D6E4F2; }
+    .site-nav a:hover { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; }
+    .site-nav a.active { background: #06B6D4; color: #0B1E3F; }
+    .nav-toggle { color: #D6E4F2; background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.25); }
+    .section-title { color: #FFFFFF; }
+    .section-title::before { background: #06B6D4; }
+    .section-sub { color: #B9CBE0; }
+    .card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+    .card:hover { box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35); }
+    .summary {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-left: 4px solid #06B6D4;
+      color: #F2F7FC;
+    }
+    .summary h2, .summary .ending { color: #7FD8EC; }
+    footer.site-footer { background: rgba(14, 37, 77, 0.9); color: #8FA8C4; }
+    .footer-nav a { color: #8FA8C4; }
+    .footer-nav a:hover { color: #FFFFFF; }
+    .next-btn, .prev-btn { background: #06B6D4; color: #0B1E3F; }
+    .next-btn:hover, .prev-btn:hover { background: #0AA2C4; }
+
+    .step h3 { color: #FFFFFF; }
+    .tech-grid h3 { color: #7FD8EC; }
+    .chip { background: rgba(6, 182, 212, 0.12); color: #7FD8EC; }
+    /* ==== 投影排版调整 ==== */
+    body { font-size: 16px; line-height: 1.8; color: #DCE7F5; }
+    :root { --ink: #DCE7F5; --muted: #DCE7F5; }
+    .section-title { font-size: 36px; color: #FFFFFF; }
+    h1.section-title { font-size: 40px; }
+    .section-sub { font-size: 18px; color: #DCE7F5; line-height: 1.8; }
+    .summary { color: #DCE7F5; }
+    .step-desc { font-size: 16px; color: #DCE7F5; }
+    .tech-grid p { font-size: 16px; }
+    .reading-plate {
+      background: rgba(8, 20, 40, .62);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border-radius: 20px;
+      padding: 32px;
+    }
+    .quote-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.12), transparent 72%),
+        linear-gradient(135deg, rgba(6, 30, 66, 0.85), rgba(8, 45, 80, 0.75));
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      border-left: 6px solid #06B6D4;
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin: 48px 0 32px;
+      max-width: 1200px;
+      color: #FFFFFF;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.7;
+      letter-spacing: 0.5px;
+      box-shadow: 0 0 12px rgba(6, 182, 212, 0.5);
+    }
+    .quote-card::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 2px;
+      border-radius: 1px;
+      background: #06B6D4;
+    }
+    @media (max-width: 768px) {
+      .quote-card {
+        padding: 20px;
+        font-size: 17px;
+      }
+      .quote-card::after {
+        bottom: 12px;
+      }
+    }
+    .highlight {
+      color: #5EE6F5;
+      text-shadow: 0 0 10px rgba(6, 182, 212, 0.45);
+    }
+  
+    .back-to-main { display:inline-block; margin: 0 0 12px; color:#7FD8EC; text-decoration:none; }
+
+    .return-to-site {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 59;
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF;
+      color: #0B1E3F;
+      padding: 10px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    }
+    .return-to-site:hover { background: #E6F7FB; color: #0B1E3F; }
+
+    @media (max-width: 768px) {
+      .return-to-site { bottom: 84px; }
+    }
+
+</style>
+</head>
+<body>
+  <div class="page-bg"></div>
+  <a class="return-to-site" href="projects.html">← 返回个人网站</a>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="nav-brand" href="project-big-data.html">数智赋能</a>
+      <button class="nav-toggle" type="button" aria-label="打开导航菜单">☰</button>
+      <nav class="site-nav" id="siteNav">
+        <a href="project-big-data.html">首页 · 概览</a>
+        <a class="active" href="project-big-data-technology.html">技术篇 · 数据如何被处理</a>
+        <a href="project-big-data-applications.html">应用篇 · 城市中的大数据</a>
+        <a href="project-big-data-future.html">展望篇 · 挑战与未来</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="reading-plate">
+    <h1 class="section-title">技术篇：一条数据的旅程</h1>
+    <p class="section-sub">数据如何被处理——从原始记录到可用的决策依据，数据要走过四个环节。</p>
+
+    <section>
+      <h2 class="section-title">大数据处理的四个环节</h2>
+      <div class="flow" style="margin-top: 26px;">
+        <div class="card step">
+          <img class="step-img" src="assets/images/big-data/collect.jpg" alt="数据采集：监控与传感设备" />
+          <p class="step-caption">数据采集：监控与传感设备</p>
+          <span class="step-num">步骤一</span>
+          <h3><span class="step-icon">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="5" cy="6" r="2.2" fill="currentColor" stroke="none"/>
+              <circle cx="19" cy="6" r="2.2" fill="currentColor" stroke="none"/>
+              <circle cx="12" cy="18" r="2.2" fill="currentColor" stroke="none"/>
+              <path d="M6.6 7.7 10.7 15.8M17.4 7.7 13.3 15.8"/>
+            </svg>
+          </span>数据采集</h3>
+          <p class="step-desc">通过传感器、手机应用、监控设备、业务系统等渠道收集原始数据，例如路况摄像头、气象监测点、刷卡记录等。</p>
+          <div class="chips"><span class="chip">来源多样</span><span class="chip">实时产生</span><span class="chip">体量庞大</span><span class="chip">多源接入</span></div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="card step">
+          <img class="step-img" src="assets/images/big-data/storage.jpg" alt="数据存储：服务器机房机柜" />
+          <p class="step-caption">数据存储与清洗：服务器机房机柜</p>
+          <span class="step-num">步骤二</span>
+          <h3><span class="step-icon">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="12" cy="5" rx="7" ry="2.6"/>
+              <path d="M5 5v7c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V5"/>
+              <path d="M5 12v7c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-7"/>
+            </svg>
+          </span>数据存储与清洗</h3>
+          <p class="step-desc">海量数据先存入数据库或数据平台；再清洗掉重复、错误和缺失的记录，保证后续分析的数据质量。</p>
+          <div class="chips"><span class="chip">存储管理</span><span class="chip">去重纠错</span><span class="chip">质量把关</span><span class="chip">格式规整</span></div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="card step">
+          <img class="step-img" src="assets/images/big-data/analysis.jpg" alt="数据分析：电脑前统计建模" />
+          <p class="step-caption">数据分析与建模：电脑前统计建模</p>
+          <span class="step-num">步骤三</span>
+          <h3><span class="step-icon">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M4 20h16"/>
+              <path d="M7 16v-5"/>
+              <path d="M12 16V8"/>
+              <path d="M17 16v-3"/>
+            </svg>
+          </span>数据分析与建模</h3>
+          <p class="step-desc">运用统计分析、机器学习等方法，从数据中找出规律、发现异常、预测趋势，例如预测拥堵路段、识别污染高发区域。</p>
+          <div class="chips"><span class="chip">统计规律</span><span class="chip">模型预测</span><span class="chip">趋势判断</span><span class="chip">异常识别</span></div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="card step">
+          <img class="step-img" src="assets/images/big-data/visualization.jpg" alt="数据可视化：指挥中心大屏" />
+          <p class="step-caption">数据可视化与决策：指挥中心大屏</p>
+          <span class="step-num">步骤四</span>
+          <h3><span class="step-icon">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+              <rect x="3" y="3" width="8" height="8" rx="1.5"/>
+              <rect x="13" y="3" width="8" height="5" rx="1.5"/>
+              <rect x="13" y="10" width="8" height="11" rx="1.5"/>
+              <rect x="3" y="13" width="8" height="8" rx="1.5"/>
+            </svg>
+          </span>数据可视化与决策</h3>
+          <p class="step-desc">将分析结果做成图表、地图和仪表盘，让管理者与公众能够直观理解，并据此制定城市管理与服务决策。</p>
+          <div class="chips"><span class="chip">图表呈现</span><span class="chip">直观可读</span><span class="chip">辅助决策</span><span class="chip">全景监测</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin-top: 44px;">
+      <h2 class="section-title">本环节常涉及的技术</h2>
+      <div class="tech-grid" style="margin-top: 26px;">
+        <div class="card">
+          <h3>数据库与数据仓库</h3>
+          <p>负责结构化存储与管理大规模数据。</p>
+        </div>
+        <div class="card">
+          <h3>Python 与数据分析工具</h3>
+          <p>用于数据处理、统计计算与建模。</p>
+        </div>
+        <div class="card">
+          <h3>机器学习</h3>
+          <p>从历史数据中学习规律，完成预测与分类。</p>
+        </div>
+        <div class="card">
+          <h3>数据可视化</h3>
+          <p>用图表、地图、大屏把结果清晰呈现出来。</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="quote-card">技术流程的核心不是工具本身，而是把杂乱的数据变成<span class="highlight">可靠</span>、<span class="highlight">可读</span>、可用于<span class="highlight">决策</span>的信息。</div>
+    </div>
+  </main>
+
+  <a class="prev-btn" href="project-big-data.html">← 上一页</a>
+  <a class="next-btn" href="project-big-data-applications.html">下一页 →</a>
+  <footer class="site-footer">
+      <a class="back-to-main" href="projects.html">← 返回项目列表</a>
+
+    <div class="footer-nav">
+      <a href="project-big-data.html">首页 · 概览</a>
+      <a href="project-big-data-technology.html">技术篇 · 数据如何被处理</a>
+      <a href="project-big-data-applications.html">应用篇 · 城市中的大数据</a>
+      <a href="project-big-data-future.html">展望篇 · 挑战与未来</a>
+    </div>
+    <p>课堂展示 · 数据科学与大数据技术专业</p>
+  </footer>
+
+  <script>
+    var navToggle = document.querySelector('.nav-toggle');
+    var siteNav = document.getElementById('siteNav');
+    if (navToggle && siteNav) {
+      navToggle.addEventListener('click', function () {
+        siteNav.classList.toggle('open');
+      });
+    }
+  </script>
+</body>
+</html>

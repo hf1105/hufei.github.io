@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 110">
+  <defs>
+    <filter id="soft"><feGaussianBlur stdDeviation="2.4"/></filter>
+  </defs>
+  <g fill="#A9D3E0" filter="url(#soft)">
+    <ellipse cx="58" cy="68" rx="46" ry="26"/>
+    <ellipse cx="98" cy="50" rx="42" ry="32"/>
+    <ellipse cx="145" cy="68" rx="46" ry="25"/>
+  </g>
+  <path d="M22 78 q18 -8 34 -3 q14 -30 44 -27 q28 -6 42 22 q22 -4 36 8" fill="none" stroke="#7FA8B8" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+</svg>

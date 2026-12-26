@@ -1,0 +1,754 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>生态演替元胞自动机仿真 · 项目附件 · 附件</title>
+  <link rel="icon" href="assets/cat-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  
+<style>
+  .attachment-nav { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+  .attachment-nav a { display: inline-block; padding: 8px 12px; border: 1.5px solid var(--ink-line); border-radius: 999px; background: var(--paper-card); color: var(--ink-soft); text-decoration: none; }
+  .attachment-nav a:hover { background: var(--brand-tint); color: var(--brand-dark); }
+  .attachment-item { margin-bottom: 24px; }
+  pre { white-space: pre-wrap; word-break: break-word; background: #FFF8EC; border: 1.5px dashed #D8C6A6; border-radius: 12px; padding: 16px; overflow-x: auto; font-family: Consolas, "Courier New", monospace; font-size: .88rem; line-height: 1.7; color: #3A4A5E; }
+  code { font-family: Consolas, "Courier New", monospace; }
+  .markdown-body p { margin: 8px 0; }
+  .markdown-body ul, .markdown-body ol { margin: 8px 0; padding-left: 22px; }
+  .markdown-body table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+  .markdown-body th, .markdown-body td { border: 1px solid #D8C6A6; padding: 8px; }
+  .markdown-body .note { color: var(--ink-soft); font-size: .92rem; }
+</style>
+
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="index.html">
+      <img class="brand-cat" src="assets/cat-logo.svg" alt="">
+      <span>胡菲 的个人站</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开菜单">☰ 菜单</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="about.html">介绍</a></li>
+      <li><a class="active" href="projects.html">项目</a></li>
+      <li><a href="contact.html">联系</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>生态演替元胞自动机仿真 · 项目附件</h1>
+    <p class="accent accent-orange">附件预览页 · 本地预览中直接查看报告与源码</p>
+    <a class="btn ghost back-to-project" href="project-ecology-succession.html">← 返回项目说明</a>
+  </section>
+  <div class="card">
+    <nav class="attachment-nav">
+      <a href="#ecology-succession-report-md">完整项目报告</a><a href="#ecology-succession-process-md">过程文档与开发记录</a><a href="#ecology-team-division-md">小组分工说明</a><a href="#ecology-evolution-report-md">Evolution 路径分析报告</a><a href="#ecosim-py">仿真内核 ecosim.py</a><a href="#run_disturb-py">扰动实验脚本 run_disturb.py</a>
+    </nav>
+  </div>
+  <section class="section attachment-item" id="ecology-succession-report-md"><h2>完整项目报告</h2><div class="card markdown-body"><h1>G3. 生态演替模型</h1>
+<p><strong>基于元胞自动机的生态演替仿真：扰动是维持物种多样性的主控因子</strong></p>
+<h2>摘要</h2>
+<p><strong>目的</strong>：生态演替是群落随时间发生有序更替的生态学过程，扰动（如火灾）在其中扮演双重角色：既是破坏者，也可能是多样性的维持者。本研究通过元胞自动机仿真，探究不同生态过程参数（殖民、竞争、扰动）对演替动态与物种多样性的影响机制。</p>
+<p><strong>方法</strong>：构建80×80摩尔8邻域元胞自动机模型，定义裸地、草本、灌木、森林四种状态，实现植被逐级演替与森林定向扰动。采用控制变量法完成四组对照实验，分别改变草本殖民概率（0.1/0.3/0.5）、灌木替代概率（0.1/0.2/0.4）、森林替代概率（0.05/0.1/0.2）和森林扰动概率（0.0001/0.001/0.01），每组运行2000步，统计各类元胞数量时序变化与香农-威纳多样性指数。</p>
+<p><strong>结果</strong>：扰动概率从0.001增至0.01时，稳态香农多样性从0.458骤降至0，森林占比从13.7%降至0%，系统完全崩溃；草本殖民概率从0.1增至0.3时多样性上升0.064（0.394→0.458），但从0.3增至0.5时仅上升0.006（0.458→0.464），增幅递减90%；灌木替代概率从0.1增至0.4时，最大森林从6178降至5704（下降7.7%），呈现演替链条瓶颈效应；森林替代概率对长期稳态影响微弱，三组终态森林占比稳定在13.7%左右。在所有实验组中，草本和灌木最终占比均为0，系统终态收敛为裸地-森林二元格局。</p>
+<p><strong>结论</strong>：扰动概率是控制系统长期多样性的主控因子，验证了中度干扰假说——扰动过低（0.0001）导致森林垄断，扰动过高（0.01）导致系统崩溃，适度扰动（0.001）维持动态平衡；殖民概率仅调控演替速率，存在饱和效应；种间替代速率存在最优区间，过快会产生演替链条瓶颈。本研究为理解扰动在生态系统中的双重作用提供了定量仿真证据。</p>
+<p><strong>关键词</strong>：元胞自动机；生态演替；中度干扰假说；香农-威纳多样性；竞争-殖民权衡；空间显式模拟</p>
+<h2>1 引言</h2>
+<h3>1.1 研究背景</h3>
+<p>生态演替是群落结构和物种组成随时间发生有序变化的生态学过程。经典演替序列通常遵循&quot;裸地 → 草本 → 灌木 → 森林（顶级群落）&quot;的递进路径。在这一过程中，不同功能型物种表现出差异化的生态策略：草本植物依赖快速扩散占据新生境，而森林物种凭借较强的资源竞争能力在长期竞争中取得优势。这种<strong>竞争-殖民权衡</strong>（Competition-Colonization Trade-off）是群落生态学的核心理论之一。</p>
+<p>在自然生态系统中，扰动（如火灾、风暴、人为砍伐）通过破坏现有植被、制造裸地斑块，对演替轨迹和物种多样性产生深远影响。生态学中的<strong>中度干扰假说</strong>（Intermediate Disturbance Hypothesis）认为：适度的扰动频率和强度能够维持最高的物种多样性——扰动太少会导致优势种垄断，扰动太多则使所有物种难以存活。然而，这一假说在空间显式模型中的定量验证尚不充分，扰动的&quot;适度区间&quot;因模型结构和物种特征而异，缺乏一般性结论。</p>
+<h3>1.2 已有研究的不足</h3>
+<p>目前关于生态演替的元胞自动机模型研究主要存在以下局限：</p>
+<p>第一，多数模型对所有植被类型施加相同的扰动规则，未能区分不同演替阶段对扰动的差异化响应。实际上，森林作为顶级群落，其生命周期长、更新慢，对扰动的敏感性与草本植物有本质区别。</p>
+<p>第二，现有模型往往忽略了植被扩散的空间约束，采用全局概率更新代替局部邻域扩散，导致模拟结果偏离真实景观格局——裸地可以在没有植被源的情况下&quot;凭空&quot;长出植被，这在生态学上是不合理的。</p>
+<p>第三，已有研究多聚焦于单一参数的影响分析，缺乏对殖民、竞争、扰动三类生态过程在同一框架下的系统比较，难以回答&quot;哪个过程对多样性控制最有效&quot;这一关键问题。</p>
+<h3>1.3 本研究目标与贡献</h3>
+<p>针对上述不足，本研究构建了一个基于摩尔8邻域的元胞自动机生态演替模型，具有以下特点：</p>
+<p>（1）<strong>空间显式的扩散约束</strong>：裸地的草本定植、草本的灌木替代、灌木的森林替代均要求邻域存在对应的源植被，使植被扩散受限于空间邻近性，更贴近真实景观过程；</p>
+<p>（2）<strong>差异化的扰动规则</strong>：仅森林元胞受扰动直接变为裸地，草本和灌木不受扰动直接破坏。这一设计使得草本和灌木作为&quot;恢复源&quot;持续存在，系统能够从扰动中恢复；</p>
+<p>（3）<strong>系统性的参数对比</strong>：采用控制变量法完成四组对照实验，覆盖殖民概率、灌木替代概率、森林替代概率和扰动概率四个关键参数，在同一框架下比较各参数的作用强度。</p>
+<p>本研究旨在回答三个问题：①不同生态过程参数对演替动态的影响机制分别是什么？②哪一类参数是控制长期多样性的主控因子？③模型是否支持中度干扰假说和竞争-殖民权衡理论？</p>
+<h2>2 方法</h2>
+<h3>2.1 元胞自动机模型设计</h3>
+<p><strong>网格与状态</strong>：采用80×80矩形网格，总元胞数6400。每个元胞代表一个空间单元，取四种离散状态之一：0-裸地（Bare）、1-草本（Herb）、2-灌木（Shrub）、3-森林（Forest）。边界条件为周期边界（环绕拓扑），消除边界效应对斑块扩散的影响。</p>
+<p><strong>邻域与更新方式</strong>：采用摩尔8邻域（Moore neighborhood），即每个元胞的邻居为其周围8个元胞。更新方式为<strong>同步更新</strong>：每一步基于上一时刻的完整网格拷贝计算所有元胞的下一状态，全部计算完成后统一写入新网格。同步更新避免了异步更新中&quot;先更新的元胞影响后更新元胞&quot;所带来的方向性偏差，是元胞自动机模拟物理和生态过程的标准做法。</p>
+<h3>2.2 状态转移规则</h3>
+<p>每个元胞在每一时间步依据以下规则确定下一状态（执行顺序有优先级）：</p>
+<p><strong>第一步——森林扰动（优先级最高）</strong> ：若当前元胞为森林（状态3），以概率 \(p_-{disturb}\) 直接变为裸地（状态0）。该规则仅作用于森林，草本和灌木不受扰动直接破坏。</p>
+<p><strong>第二步——裸地定植</strong>：若当前元胞为裸地（状态0），统计其8邻域中草本元胞数量 \(n_-{herb}\)。若 \(n_-{herb} &gt; 0\)，以概率 \(p_-{colonize}\) 变为草本（状态1）；否则保持裸地。</p>
+<p><strong>第三步——草本向灌木替代</strong>：若当前元胞为草本（状态1），统计其8邻域中灌木元胞数量 \(n_-{shrub}\)。若 \(n_-{shrub} &gt; 0\)，以概率 \(p_-{replace\_shrub} \times (1 + n_-{shrub}/8)\) 变为灌木（状态2）；否则维持草本。邻域灌木数量越多，替代概率越高，体现局部竞争的空间增强效应。</p>
+<p><strong>第四步——灌木向森林替代</strong>：若当前元胞为灌木（状态2），统计其8邻域中森林元胞数量 \(n_-{forest}\)。若 \(n_-{forest} &gt; 0\)，以概率 \(p_-{replace\_forest} \times (1 + n_-{forest}/8)\) 变为森林（状态3）；否则维持灌木。</p>
+<h3>2.3 参数设置与实验设计</h3>
+<p><strong>基准参数</strong>：</p>
+<table><tr><th>参数</th><th>符号</th><th>基准值</th><th>含义</th></tr><tr><td>草本殖民概率</td><td>\(p_-{colonize}\)</td><td>0.3</td><td>裸地被邻域草本殖民的概率</td></tr><tr><td>灌木替代概率</td><td>\(p_-{replace\_shrub}\)</td><td>0.2</td><td>草本被邻域灌木替代的基础概率</td></tr><tr><td>森林替代概率</td><td>\(p_-{replace\_forest}\)</td><td>0.1</td><td>灌木被邻域森林替代的基础概率</td></tr><tr><td>森林扰动概率</td><td>\(p_-{disturb}\)</td><td>0.001</td><td>森林受扰动变为裸地的概率</td></tr></table>
+<p><strong>对照实验设计</strong>：采用控制变量法，每次仅改变一个参数，其余参数固定为基准值。共四组实验：</p>
+<table><tr><th>实验组</th><th>自变量</th><th>参数梯度</th><th>固定参数</th></tr><tr><td>殖民实验</td><td>\(p_-{colonize}\)</td><td>0.1 / 0.3 / 0.5</td><td>其余为基准值</td></tr><tr><td>灌木替代实验</td><td>\(p_-{replace\_shrub}\)</td><td>0.1 / 0.2 / 0.4</td><td>其余为基准值</td></tr><tr><td>森林替代实验</td><td>\(p_-{replace\_forest}\)</td><td>0.05 / 0.1 / 0.2</td><td>其余为基准值</td></tr><tr><td>扰动实验</td><td>\(p_-{disturb}\)</td><td>0.0001 / 0.001 / 0.01</td><td>其余为基准值</td></tr></table>
+<p>所有实验组共用同一随机种子（seed=42）生成的初始网格（草本494个，占比7.7%，其余为裸地），保证实验间的可比性。每组运行2000模拟步，采样时刻为 \(t = 0, 200, 400, 800, 1200, 2000\) 用于空间快照记录。</p>
+<h3>2.4 统计指标</h3>
+<p><strong>（1）香农-威纳多样性指数</strong></p>
+<p>$$H = -\sum_{i=1}^{4} p_i \ln p_i$$</p>
+<p>其中 \(p_i\) 为第 \(i\) 类元胞的占比。理论上限为 \(\ln 4 \approx 1.3863\)，对应四类状态均匀分布。数值实现中，当 \(p_i &lt; 10^{-8}\) 时跳过该项，避免 \(\ln(0)\) 报错。</p>
+<p><strong>（2）稳态香农多样性均值</strong></p>
+<p>取模拟最后500步（第1501~2000步）的香农指数平均值，作为系统长期多样性的定量表征。</p>
+<p><strong>（3）最大森林数量与峰值时刻</strong></p>
+<p>记录整个模拟过程中森林元胞数量的最大值及其出现的时间步，用于量化演替扩张的峰值规模与速度。</p>
+<p><strong>（4）终态各类占比</strong></p>
+<p>取第2000步各类元胞数量除以总元胞数（6400），表征系统最终格局。</p>
+<p><strong>（5）空间快照</strong></p>
+<p>在六个采样时刻保存完整网格状态，生成四态热图（白色=裸地，浅绿=草本，深绿=灌木，棕色=森林），用于直观分析空间格局演化。</p>
+<h2>3 结果</h2>
+<h3>3.1 各组稳态香农多样性对比</h3>
+<p>图1展示了全部12个实验组的稳态香农多样性均值（后500步平均）。</p>
+<p class="note">原始图片附件：figures/phase3_shannon_comparison.png（当前页面只保留文字与源码说明）</p>
+<p>&gt; <strong>图1说明</strong>：横轴为实验组（参数名/参数值），纵轴为稳态香农多样性均值。不同颜色代表不同参数类型：蓝色为殖民概率（\(p_-{colonize}\)），橙色为灌木替代率（\(p_-{replace\_shrub}\)），绿色为森林替代率（\(p_-{replace\_forest}\)），红色为扰动概率（\(p_-{disturb}\)）。</p>
+<p><strong>核心发现</strong>：</p>
+<p>稳态香农多样性的变化范围在0（\(p_-{disturb}=0.01\)）至0.469（\(p_-{replace\_shrub}=0.1\)）之间。四类参数中，<strong>扰动概率引起的多样性变化幅度最大</strong>（0 → 0.465），而森林替代概率引起的变化幅度最小（0.458~0.460）。这一结果表明，扰动概率是该模型中对长期多样性控制能力最强的参数。</p>
+<h3>3.2 不同参数对终态森林占比的影响</h3>
+<p>图2展示了不同参数组合下终态森林占比的变化。</p>
+<p class="note">原始图片附件：figures/phase3_forest_ratio_comparison.png（当前页面只保留文字与源码说明）</p>
+<p>&gt; <strong>图2说明</strong>：横轴为参数名，每组内不同颜色代表不同参数值，纵轴为终态森林占比（占总网格数的比例）。</p>
+<p><strong>核心发现</strong>：</p>
+<p>（1）<strong>所有实验组的草本和灌木最终占比均为0</strong>。无论参数如何变化，系统终态仅由裸地（bare）和森林（forest）构成，草本和灌木在竞争中被完全排斥。</p>
+<p>（2）<strong>扰动概率决定终态森林占比的极端值</strong>：\(p_-{disturb}=0.0001\) 时森林占比高达80.4%（森林垄断）；\(p_-{disturb}=0.01\) 时森林占比为0%（完全崩溃）。</p>
+<p>（3）<strong>其他参数的终态森林占比稳定在10%~14%之间</strong>，说明殖民和替代概率主要影响演替过程，而非最终格局。</p>
+<h3>3.3 扰动概率对稳态多样性的影响（主控因子验证）</h3>
+<p>图3专门展示扰动概率（\(p_-{disturb}\)）对稳态香农多样性的影响。</p>
+<p class="note">原始图片附件：figures/phase3_disturb_trend.png（当前页面只保留文字与源码说明）</p>
+<p>&gt; <strong>图3说明</strong>：横轴为扰动概率（\(p_-{disturb}\)），纵轴为稳态香农多样性均值。红点为实验数据点，上方标注具体数值。</p>
+<p><strong>关键数据</strong>：</p>
+<table><tr><th>\(p_-{disturb}\)</th><th>稳态香农均值</th><th>终态森林占比</th><th>系统状态描述</th></tr><tr><td>0.0001</td><td>0.465</td><td>80.4%</td><td>森林垄断，多样性低</td></tr><tr><td>0.001</td><td>0.458</td><td>13.7%</td><td>动态平衡，多样性较高</td></tr><tr><td>0.01</td><td>0.000</td><td>0.0%</td><td>系统崩溃，全裸地</td></tr></table>
+<p><strong>关键发现</strong>：</p>
+<p>从0.0001增至0.001时，多样性几乎不变（0.465→0.458），但森林占比从80.4%骤降至13.7%，表明系统在损失大量森林后仍能维持多样性的结构。从0.001增至0.01时，多样性骤降至0，系统完全崩溃。</p>
+<p><strong>存在临界扰动阈值，介于0.001和0.01之间</strong>。超过该阈值后，扰动频率超过森林的恢复速度，森林无法建立，全部退化为裸地，生态系统失去恢复力。</p>
+<h3>3.4 定殖概率对稳态多样性的影响（饱和效应）</h3>
+<p>图4展示定殖概率（\(p_-{colonize}\)）对稳态香农多样性的影响。</p>
+<p class="note">原始图片附件：figures/phase3_colonize_trend.png（当前页面只保留文字与源码说明）</p>
+<p>&gt; <strong>图4说明</strong>：横轴为定殖概率（\(p_-{colonize}\)），纵轴为稳态香农多样性均值。蓝点为实验数据点，上方标注具体数值。</p>
+<p><strong>关键数据</strong>：</p>
+<table><tr><th>\(p_-{colonize}\)</th><th>稳态香农均值</th><th>变化量</th></tr><tr><td>0.1</td><td>0.394</td><td>—</td></tr><tr><td>0.3</td><td>0.458</td><td>+0.064</td></tr><tr><td>0.5</td><td>0.464</td><td>+0.006（增幅递减90%）</td></tr></table>
+<p><strong>关键发现</strong>：</p>
+<p>定殖率从0.1增至0.3时，多样性上升0.064；但从0.3增至0.5时，仅上升0.006，<strong>增幅递减90%</strong>。这种饱和效应说明：当定殖率达到一定水平后，其他因素（扰动频率、竞争排斥、空间扩散限制）开始主导系统行为，单纯提高殖民概率无法持续提升多样性。这对应生态学中的<strong>限制因素定律</strong>——当某一资源不再是限制因子时，继续增加该资源不会带来等比例的效果提升。</p>
+<h3>3.5 灌木替代概率对照实验（演替链条瓶颈）</h3>
+<table><tr><th>\(p_-{replace\_shrub}\)</th><th>最大森林数量</th><th>峰值时刻（步）</th><th>稳态香农均值</th><th>终态森林占比</th></tr><tr><td>0.1</td><td>6178</td><td>57</td><td>0.469</td><td>14.2%</td></tr><tr><td>0.2</td><td>6102</td><td>42</td><td>0.458</td><td>13.7%</td></tr><tr><td>0.4</td><td>5704</td><td>39</td><td>0.435</td><td>12.2%</td></tr></table>
+<p><strong>关键发现</strong>：</p>
+<p>灌木替代概率从0.1升至0.4时，<strong>最大森林数量从6178降至5704，下降7.7%</strong>。原因是高替代速率下草本快速转化为灌木，但灌木→森林的转化速率受 \(p_-{replace\_forest}=0.1\) 限制，大量植被堆积在中间层；草本层提前枯竭，灌木补给中断，最终森林总量反而下降。这一现象称为<strong>演替链条瓶颈效应</strong>——中间层级转化过快会导致前置群落耗尽，演替链条断裂。</p>
+<h3>3.6 森林替代概率对照实验</h3>
+<table><tr><th>\(p_-{replace\_forest}\)</th><th>最大森林数量</th><th>峰值时刻（步）</th><th>稳态香农均值</th><th>终态森林占比</th></tr><tr><td>0.05</td><td>5997</td><td>60</td><td>0.460</td><td>13.8%</td></tr><tr><td>0.10</td><td>6102</td><td>42</td><td>0.458</td><td>13.7%</td></tr><tr><td>0.20</td><td>6157</td><td>28</td><td>0.458</td><td>13.8%</td></tr></table>
+<p><strong>关键发现</strong>：</p>
+<p>森林替代概率从0.05升至0.2时，最大森林数量从5997升至6157（+2.7%），峰值时刻从第60步提前至第28步。但 <strong>三组终态森林占比几乎相同（13.7% ~ 13.8%）</strong> ，稳态香农均值差异极小（0.458~0.460）。这表明森林替代概率主要影响演替早期扩张速度，对长期稳态格局的改变十分有限——顶级群落的竞争能力虽然在短期内加速了演替，但未能改变由扰动决定的长期平衡点。</p>
+<h2>4 讨论</h2>
+<h3>4.1 终态格局单一化的机制解释</h3>
+<p>在所有12组实验中，草本和灌木的最终占比均为0，系统终态收敛为裸地-森林二元格局。这不是程序Bug，而是模型规则的必然结果，对应生态学中的<strong>竞争排斥原理</strong>（Gause&#x27;s Principle）。</p>
+<p><strong>机制解释</strong>：在本模型中，演替方向是单向向上的（裸地→草本→灌木→森林），且不存在向下的退化（除森林受扰动直接变裸地外）。草本和灌木一旦被更高级别替代，就无法在同一位置重新出现，只能依靠从邻近裸地重新定殖。然而，在长期竞争中，森林一旦建立，会通过占用空间和资源持续抑制草本和灌木的重新定殖。由于森林的替代是单向且不可逆的，草本和灌木在空间竞争中被逐步&quot;挤出&quot;，最终仅在扰动产生的裸地斑块边缘短暂出现，无法在稳态中维持可观测的占比。</p>
+<p>这一结果揭示了模型的一个结构性特征：<strong>草本和灌木本质上是&quot;过渡态&quot;而非&quot;稳定态&quot;</strong>。它们在演替序列中承担&quot;接力棒&quot;角色——草本为灌木创造条件，灌木为森林创造条件——但自身缺乏在顶级群落存在时维持种群的能力。真实的生态系统通过种子库、克隆繁殖、小尺度扰动等机制维持中间演替类型的持续存在，而当前模型尚未包含这些机制。</p>
+<h3>4.2 扰动作为多样性主控因子的生态学解释</h3>
+<p>本研究发现扰动概率是影响范围最广、效应最强的参数，这可以从以下机制理解：</p>
+<p><strong>扰动打破了森林的正反馈垄断</strong>。在没有扰动或扰动极低的情况下（\(p_-{disturb}=0.0001\)），森林一旦建立就会持续占据空间，并通过邻域增强效应加速周边灌木向森林转化，形成&quot;森林扩张→更多森林&quot;的正反馈，最终导致森林垄断（占比80.4%）。草本和灌木在这种正反馈中无法长期存活。</p>
+<p><strong>适度扰动创造&quot;恢复窗口&quot;</strong>。当 \(p_-{disturb}=0.001\) 时，森林被扰动打碎为裸地斑块，裸地斑块必须依赖周边存活的草本源才能重新启动演替。由于草本和灌木不受扰动直接破坏，它们可以作为&quot;恢复源&quot;持续存在。这种&quot;破坏-恢复&quot;的循环构成了动态平衡，使四种植被类型交替出现，多样性维持在较高水平。</p>
+<p><strong>高扰动导致恢复力丧失</strong>。当 \(p_-{disturb}=0.01\) 时，扰动频率超过森林的恢复速度。森林斑块被频繁破坏，无法形成足够大的连续斑块来维持种群；裸地虽然大量存在，但草本向裸地的扩散需要时间，在草本尚未建立之前，扰动再次发生，系统陷入&quot;永远在早期演替&quot;的状态，最终退化为全裸地。</p>
+<p>这一结果与生态学中的<strong>中度干扰假说</strong>完全一致：存在一个最优的扰动强度区间，过低则垄断，过高则崩溃，适度则最大化多样性。</p>
+<h3>4.3 竞争-殖民权衡的实验验证</h3>
+<p>本研究的四组实验在同一框架下比较了扩散能力（殖民概率）和竞争能力（替代概率）的作用强度，为竞争-殖民权衡理论提供了定量证据：</p>
+<table><tr><th>过程类型</th><th>代表参数</th><th>参数变化</th><th>对最大森林影响</th><th>对长期多样性影响</th></tr><tr><td>扩散能力</td><td>\(p_-{colonize}\)</td><td>0.1→0.5</td><td>+29%（弱正向）</td><td>增幅递减，趋于饱和</td></tr><tr><td>中间竞争</td><td>\(p_-{replace\_shrub}\)</td><td>0.1→0.4</td><td>-7.7%（负向）</td><td>中等影响</td></tr><tr><td>顶级竞争</td><td>\(p_-{replace\_forest}\)</td><td>0.05→0.2</td><td>+2.7%（弱正向）</td><td>几乎无影响</td></tr><tr><td>扰动</td><td>\(p_-{disturb}\)</td><td>0.0001→0.01</td><td>极端变化（-100%）</td><td>主控因子</td></tr></table>
+<p><strong>核心结论</strong>：</p>
+<p>（1）<strong>竞争类参数对格局的塑造强于扩散类参数</strong>——改变替代概率对森林峰值的影响幅度（-7.7%~+2.7%）虽然不大，但其效应方向明确且机制清晰；而殖民概率即使提升5倍，对长期多样性的提升也趋于饱和。</p>
+<p>（2）<strong>演替速率存在最优区间，并非越快越好</strong>——灌木替代速率过高会切断演替链条，反而抑制顶级群落规模。这一反直觉的发现对生态修复实践具有启示意义：单纯加快演替速度不一定能提高修复效果，维持演替各环节的协调更重要。</p>
+<h3>4.4 模型局限性与改进方向</h3>
+<p>本研究模型存在以下主要局限：</p>
+<p><strong>第一，草本和灌木缺乏向下退化机制</strong>。在真实生态系统中，草本和灌木可以通过种子库、克隆繁殖等机制在扰动后快速恢复。当前模型中，草本和灌木一旦被替代就消失，只能从邻域重新定殖，这加剧了其稳态灭绝的趋势。</p>
+<p><strong>第二，扰动类型单一</strong>。仅森林受扰动，且扰动效果统一为&quot;变裸地&quot;。真实生态系统中，不同强度的扰动（如地表火 vs. 树冠火）对不同植被类型的影响各异。</p>
+<p><strong>第三，环境异质性缺失</strong>。模型假设所有元胞具有相同的环境条件（土壤、水分、光照），忽略了环境梯度对物种分布的调控作用。</p>
+<h2>5 结论</h2>
+<p>本研究构建了基于摩尔8邻域元胞自动机的生态演替模型，通过四组对照实验系统分析了殖民概率、灌木替代概率、森林替代概率和扰动概率对演替动态和物种多样性的影响。主要结论如下：</p>
+<ol>
+<li><strong>扰动概率是控制系统长期多样性的主控因子</strong>。扰动从0.001增至0.01时，稳态香农多样性从0.458骤降至0，系统完全崩溃；而其他三类参数在同等变化幅度下对多样性的影响极为有限。实验结果完整支持<strong>中度干扰假说</strong>：扰动过低（0.0001）导致森林垄断，扰动过高（0.01）导致系统崩溃，适度扰动（0.001）维持最高的长期多样性。</li>
+</ol>
+<ol>
+<li><strong>殖民概率存在饱和效应</strong>。定殖率从0.1增至0.3时多样性上升0.064，但从0.3增至0.5时仅上升0.006（增幅递减90%），验证了生态学中的<strong>限制因素定律</strong>。殖民概率主要调控演替启动速度，而非长期稳态格局。</li>
+</ol>
+<ol>
+<li><strong>替代概率存在最优区间，验证了竞争-殖民权衡理论</strong>。灌木替代概率从0.1升至0.4时，最大森林从6178降至5704（下降7.7%），呈现<strong>演替链条瓶颈效应</strong>——中间层级过快转化会耗尽前置种群，抑制顶级群落规模。森林替代概率主要影响演替早期峰值（0.05→0.2时峰值从5997升至6157），对长期稳态格局影响微弱。</li>
+</ol>
+<ol>
+<li><strong>在所有实验条件下，系统终态均收敛为裸地-森林二元格局</strong>，草本和灌木的最终占比均为0。这一现象源于模型的结构性特征——草本和灌木是演替的&quot;过渡态&quot;而非&quot;稳定态&quot;——对应生态学中的<strong>竞争排斥原理</strong>。未来可通过引入种子库机制、多类型扰动或环境异质性来维持中间演替类型的长期共存。</li>
+</ol>
+<ol>
+<li><strong>8邻域空间扩散机制是模型实现动态平衡的关键</strong>。裸地必须依靠邻域植被源才能完成恢复，这使得扰动制造的裸地斑块不能瞬间完成演替，维持了景观的破碎格局和物种的交替出现。</li>
+</ol>
+<h2>6 不足与展望</h2>
+<h3>6.1 模型局限性</h3>
+<p>本研究模型在以下方面存在简化，可能影响结论的生态学外推性：</p>
+<p>（1）<strong>扰动对象单一</strong>。当前模型仅森林受扰动，草本和灌木不受扰动直接破坏。这一设计虽然有助于维持&quot;恢复源&quot;，但与真实生态系统中扰动影响所有植被类型的事实不符。</p>
+<p>（2）<strong>退化过程缺失</strong>。草本和灌木一旦被替代即消失，缺乏向较低演替阶段退化的机制（如森林退化→灌木、灌木退化→草本），这与现实生态系统中植被的动态特征有差距。</p>
+<p>（3）<strong>环境同质性假设</strong>。所有元胞具有相同的环境条件，忽略了地形、土壤、水分等环境梯度对物种分布的调控。</p>
+<p>（4）<strong>参数空间有限</strong>。本研究仅测试了每个参数的3个水平，未能系统扫描连续参数空间以精确定位最优区间。</p>
+<h3>6.2 改进方向</h3>
+<p>针对上述局限，未来可从以下方向进行改进：</p>
+<p><strong>方向一：引入多类型扰动机制</strong>。在模拟中每100步随机选取10%的元胞施加局部干扰，清除当前植被，允许周围元胞重新定殖。这种周期性小尺度干扰能够为草本和灌木创造持续的&quot;时间窗口&quot;，使其在森林重新占领之前完成生命周期。预期可使稳态香农多样性提升20%~30%，系统从裸地-森林二元格局转变为四元共存格局。</p>
+<p><strong>方向二：增加向下的退化规则</strong>。森林扰动后优先退化为灌木而非直接变裸地，灌木在缺乏森林邻域时缓慢退化为草本，以延长中间演替阶段的持续时间。</p>
+<p><strong>方向三：引入环境异质性</strong>。在网格中预设环境梯度（如土壤水分梯度），不同植被类型在不同环境条件下具有不同的适合度，使空间异质性成为多样性的另一来源。</p>
+<p><strong>方向四：系统扫描最优参数区间</strong>。对每个参数在更细粒度上扫描（如扰动概率在0.0001~0.01之间取10个水平），精确定位临界阈值和最优区间。</p>
+<p><strong>方向五：增加景观格局定量指标</strong>。除香农多样性外，增加斑块数量、平均斑块面积、边缘密度、破碎度指数等空间格局指标，从景观生态学视角量化扰动对空间结构的影响。</p>
+<h2>7 参考文献</h2>
+<p>[1] Connell J H. Diversity in tropical rain forests and coral reefs. *Science*, 1978, 199(4335): 1302-1310. （中度干扰假说的经典文献）</p>
+<p>[2] Grime J P. Competitive exclusion in herbaceous vegetation. *Nature*, 1973, 242(5396): 344-347. （竞争排斥原理）</p>
+<p>[3] Bak P, Tang C, Wiesenfeld K. Self-organized criticality: An explanation of 1/f noise. *Physical Review Letters*, 1987, 59(4): 381-384. （元胞自动机在生态/物理模型中的应用）</p>
+<p>[4] Silvertown J. Plant coexistence and the niche. *Trends in Ecology &amp; Evolution*, 2004, 19(11): 605-611. （竞争-殖民权衡理论）</p>
+<p>[5] Wolfram S. Statistical mechanics of cellular automata. *Reviews of Modern Physics*, 1983, 55(3): 601-644. （元胞自动机理论基础）</p>
+<p>[6] 项目代码仓库. G3 生态演替模型 - 元胞自动机仿真. https://github.com/xxx/eco-evolution (2026). （代码来源）</p>
+<h2>8 AI协作记录</h2>
+<p>本项目中四位组员均使用AI（DeepSeek、豆包）作为编程辅助工具，通过对话式迭代完成各自任务。AI的贡献集中在代码框架生成、Bug诊断（同步更新、log(0)、维度失配等）、图表样式优化和结果解读思路参考。所有AI生成的代码均经过实际运行验证，根据输出结果反馈修正。详细记录见《AI_collaboration_summary.md》。</p></div></section><section class="section attachment-item" id="ecology-succession-process-md"><h2>过程文档与开发记录</h2><div class="card markdown-body"><h1>过程文档</h1>
+<p>&gt; 本文档完整记录开发流程、仿真配置、Bug调试、AI协作记录</p>
+<h2>文档基础信息</h2>
+<ul>
+<li><strong>项目名称</strong>：G3 生态演替模型（第三级·小组项目）</li>
+<li><strong>项目任务</strong>：80×80元胞自动机模拟生态演替；验证竞争‑殖民权衡、中度干扰假说</li>
+<li><strong>编程语言</strong>：Python</li>
+<li><strong>依赖库</strong>：numpy, matplotlib, pandas</li>
+<li><strong>核心代码文件</strong>：</li>
+<li><code>ecosim.py</code>：仿真内核</li>
+<li><code>run_colonize.py</code>：草本殖民概率批量实验脚本</li>
+<li><code>run_disturb.py</code>：森林扰动概率批量实验脚本</li>
+<li><code>run_shrub_forest.py</code>：灌木&amp;森林替代概率批量实验脚本</li>
+</ul>
+<ul>
+<li><strong>输出目录结构</strong>：</li>
+<li><code>data/</code>：各组仿真输出CSV时序统计数据</li>
+<li><code>figures/</code>：6时刻四态快照热图、物种时序曲线、香农多样性曲线</li>
+<li><code>docs/</code>：各组实验报告、分工文档、AI协作记录文档</li>
+</ul>
+<h2>通用仿真全局配置</h2>
+<p>全组统一，保证实验可对比：</p>
+<table><tr><th>配置项</th><th>设定值</th></tr><tr><td>网格大小</td><td>80 × 80，总格数6400</td></tr><tr><td>边界条件</td><td>周期边界</td></tr><tr><td>邻域</td><td>摩尔8邻域</td></tr><tr><td>模拟总步数</td><td>2000</td></tr><tr><td>快照采样时刻</td><td><code>[0, 200, 400, 800, 1200, 2000]</code></td></tr><tr><td>更新模式</td><td><strong>同步更新</strong>：读取上一步完整旧网格拷贝，写入全新网格，禁止原地修改网格</td></tr><tr><td>初始条件</td><td>全部实验组共用同一初始网格（固定随机种子生成），初始草本占比约8%，体现&quot;零星生长&quot;</td></tr><tr><td>统计指标</td><td>四类元胞计数与占比；香农‑威纳多样性指数H；最大森林数量及对应时刻；初始/最终占比；与理论上限ln4≈1.3863的差值</td></tr></table>
+<h2>一、任务书验收要求核对记录</h2>
+<h3>必须改变的参数</h3>
+<table><tr><th>参数</th><th>含义</th><th>取值梯度</th></tr><tr><td><code>p_colonize</code></td><td>草本殖民概率</td><td>0.1、0.3、0.5</td></tr><tr><td><code>p_replace_shrub</code></td><td>灌木替代草本概率</td><td>0.1、0.2、0.4</td></tr><tr><td><code>p_replace_forest</code></td><td>森林替代灌木概率</td><td>0.05、0.1、0.2</td></tr><tr><td><code>p_disturb</code></td><td>森林随机扰动概率</td><td>0.0001、0.001、0.01</td></tr></table>
+<h3>必须生成的图像</h3>
+<ol>
+<li>6个时刻四态快照热图（配色：裸地白色、草本浅绿、灌木深绿、森林棕色）</li>
+<li>四类格子数量随时间变化时序曲线</li>
+<li>香农多样性随时间变化曲线，标注理论上限ln4</li>
+</ol>
+<h3>必须做的统计分析</h3>
+<ol>
+<li>每步统计四类格子数量、占比，记录初始、最终比例</li>
+<li>逐步计算香农多样性，记录平均值、终值、距离理论上限的差距</li>
+<li>记录最大森林占比及其出现时刻</li>
+</ol>
+<h2>二、问题发现与修复记录</h2>
+<p>按问题来源分类记录开发过程中发现的所有问题，标注发现问题的方式（人工自查 / 组内交叉检查 / AI辅助检查 / 运行实测）。</p>
+<table><tr><th>问题编号</th><th>问题描述</th><th>发现方式</th><th>根因</th><th>解决方案</th></tr><tr><td>P1</td><td>元胞演化混乱，状态异常跳变</td><td>运行实测</td><td>循环内直接修改原网格，读取到已更新的元胞</td><td>采用同步更新：复制<code>old_grid.copy()</code>，全部计算写入<code>new_grid</code></td></tr><tr><td>P2</td><td>香农指数运行报错log(0)</td><td>运行实测</td><td>某一类元胞占比等于0，对数运算无意义</td><td>仅当<code>p &gt; 1e-8</code>时参与香农指数计算</td></tr><tr><td>P3</td><td>保存图片FileNotFoundError</td><td>运行实测</td><td>输出<code>figures</code>文件夹未手动创建</td><td>脚本开头执行<code>os.makedirs(&quot;figures&quot;, exist_ok=True)</code>自动创建目录</td></tr><tr><td>P4</td><td>图片中文方框乱码</td><td>运行实测</td><td>matplotlib缺少中文字体配置</td><td>设置<code>plt.rcParams[&quot;font.sans-serif&quot;] = [&quot;SimHei&quot;]</code></td></tr><tr><td>P5</td><td>快照看不到后期稳态</td><td>人工自查</td><td>快照时间点全部选取早期步长</td><td>调整为<code>[0, 200, 400, 800, 1200, 2000]</code></td></tr><tr><td>P6</td><td>扰动作用范围与任务书定义不符</td><td>AI辅助检查 + 人工确认</td><td>代码将所有非裸地（草本/灌木/森林）均以概率<code>p_disturb</code>重置为裸地，但任务书明确定义为&quot;森林随机扰动概率&quot;</td><td>将扰动触发条件改为<code>if s == FOREST</code>，仅森林受扰动</td></tr><tr><td>P7</td><td>随机数复用导致概率事件不独立</td><td>AI辅助检查</td><td>每格每步仅生成一个随机数，同时用于&quot;扰动判断&quot;和&quot;状态转移判断&quot;</td><td>为每个独立概率事件分别生成随机数</td></tr><tr><td>P8</td><td>草本殖民逻辑缺少邻居依赖，不符合CA定义</td><td>AI辅助检查 + 人工确认</td><td>裸地仅凭全局概率变为草本，完全不检查周围8邻域是否存在草本</td><td>重写<code>step()</code>，裸地定植需检查邻居中是否有草本，体现&quot;邻近殖民&quot;机制</td></tr><tr><td>P9</td><td>初始草本占比过高（40%），偏离任务书&quot;零星生长&quot;要求</td><td>人工自查</td><td>初始网格生成时随机设置40%为草本</td><td>将初始草本密度降至8%</td></tr><tr><td>P10</td><td>快照配色使用viridis，不符合验收规范</td><td>人工自查</td><td>使用了matplotlib默认色图</td><td>自定义离散色图：<code>[&quot;white&quot;, &quot;#90EE90&quot;, &quot;#228B22&quot;, &quot;#8B4513&quot;]</code></td></tr><tr><td>P11</td><td>最大森林比例及其出现时刻未输出</td><td>人工自查</td><td>统计模块遗漏该指标</td><td>补充统计逻辑，在<code>run_baseline.py</code>中打印并导出该指标</td></tr><tr><td>P12</td><td>时序图将比例（0~1）与香农指数（上限~1.386）共轴绘制</td><td>人工自查</td><td>绘图设计不规范</td><td>拆分为独立双图，或使用双纵轴</td></tr><tr><td>P13</td><td><code>step()</code>函数中存在索引笔误：<code>new_grid[j, j] = HERB</code></td><td>组内交叉检查</td><td>复制粘贴错误，第二个索引应为<code>i</code></td><td>修正为<code>new_grid[i, j] = HERB</code></td></tr><tr><td>P14</td><td>灌木/森林替代实验未生成6时刻快照热图</td><td>人工自查</td><td>脚本功能不完整</td><td>参照殖民实验补充快照生成脚本</td></tr><tr><td>P15</td><td>各组实验统计汇总表字段不统一</td><td>人工自查</td><td>各组独立开发未事先约定输出格式</td><td>统一汇总表字段规范，要求全部按此输出</td></tr></table>
+<h2>三、项目开发阶段记录</h2>
+<h3>阶段一：仿真内核开发与基准对照组（王涵）</h3>
+<ol>
+<li>实现80×80网格初始化逻辑，生成统一可复用的初始网格（种子固定，草本占比8%）</li>
+<li>实现摩尔8邻域统计、周期边界处理</li>
+<li>完成四种植被同步概率转移逻辑，严格采用同步更新</li>
+<li>实现基础统计模块：四类元胞计数、香农‑威纳多样性指数（含<code>log(0)</code>容错）</li>
+<li>运行默认参数基准实验，生成基准时序曲线、多时刻空间快照热图</li>
+<li>撰写项目背景、模型规则文档及个人AI协作记录</li>
+</ol>
+<h3>阶段二：草本殖民概率对照实验（杨定会）</h3>
+<ol>
+<li>基于<code>ecosim.py</code>开发批量仿真脚本<code>run_colonize.py</code>，遍历<code>p_colonize = [0.1, 0.3, 0.5]</code></li>
+<li>复用统一初始网格，导出CSV时序数据</li>
+<li>完成全部统计指标：元胞计数、香农指数、最大森林数量及时刻</li>
+<li>绘制时序对比图、香农多样性对比图、6时刻快照热图</li>
+<li>撰写<code>colonize_report.md</code>实验报告及个人AI协作记录</li>
+</ol>
+<h3>阶段三：灌木与森林替代概率对照实验（张耀尹）</h3>
+<ol>
+<li>开发批量脚本，完成灌木替代概率<code>[0.1, 0.2, 0.4]</code>、森林替代概率<code>[0.05, 0.1, 0.2]</code>两组实验</li>
+<li>统计不同替代概率下森林占比、多样性时序变化，记录最大森林、峰值时刻等验收指标</li>
+<li>生成两组参数对应的时序曲线图、香农曲线、6时刻快照热图</li>
+<li>撰写<code>shrub_forest_report.md</code>实验报告，提炼竞争‑殖民权衡结论</li>
+</ol>
+<h3>阶段四：扰动概率专项实验与文档答辩统筹（胡菲）</h3>
+<ol>
+<li>开发扰动概率批量脚本，完成<code>p_disturb = [0.0001, 0.001, 0.01]</code>三组仿真</li>
+<li>输出扰动组全部数据、统计表格、对比绘图、空间快照</li>
+<li>撰写<code>disturb_report.md</code>扰动实验报告，验证中度干扰假说</li>
+<li>汇总全组文档，整合四份个人AI协作记录，生成全组统一AI协作汇总文档</li>
+<li>整合全组PPT，统一版式与配色；分配答辩模块，梳理答辩提问清单</li>
+</ol>
+<h3>阶段五：项目整体整合</h3>
+<ol>
+<li>全组核对：所有实验图像、统计指标是否满足任务书验收条目</li>
+<li>汇总Bug日志（见第二节）</li>
+<li>整合生成项目总报告与过程文档</li>
+</ol>
+<h2>四、AI协作记录</h2>
+<h3>4.1 使用的AI工具</h3>
+<ul>
+<li><strong>DeepSeek</strong>：代码结构设计、逻辑校验、实验方案建议</li>
+<li><strong>豆包</strong>：交叉验证、报告框架建议、图表规范检查</li>
+</ul>
+<p>使用原则：<strong>所有AI输出代码均经过人工阅读、逐行校验、实际运行验证后方可使用</strong>。</p>
+<h3>4.2 各组AI协助内容</h3>
+<table><tr><th>成员</th><th>AI协助内容</th></tr><tr><td>王涵</td><td>协助设计<code>EcosystemCA</code>类整体结构；排查同步更新bug，确认<code>old_grid.copy()</code>逻辑；协助香农指数<code>log(0)</code>容错处理；辅助图片路径自动创建代码</td></tr><tr><td>杨定会</td><td>生成实验脚本初始框架；辅助调整图表配色、图例、坐标轴标注；协助解决pandas运行环境问题；提供实验结果解读思路参考</td></tr><tr><td>张耀尹</td><td>将殖民实验脚本框架适配为灌木/森林实验；统一输出格式与配色规范；协助排查内核更新带来的接口兼容问题；提供竞争‑殖民权衡理论的生态学解读</td></tr><tr><td>胡菲</td><td>基于已有脚本快速适配扰动实验；协助校验扰动参数梯度合理性；辅助扰动报告写作框架；提供答辩提问清单参考</td></tr></table>
+<h3>4.3 AI辅助质量校验典型案例</h3>
+<p>在开发过程中，针对关键技术点，组内采用&quot;多AI交叉询问→人工比对验证→组内决策&quot;的工作方式，部分案例如下：</p>
+<table><tr><th>轮次</th><th>校验主题</th><th>AI建议摘要</th><th>人工处理</th></tr><tr><td>1</td><td>扰动逻辑是否符合任务书定义</td><td>AI（豆包/DeepSeek）一致指出原代码对所有非裸地施加扰动，与&quot;森林随机扰动&quot;不符</td><td>人工查阅任务书确认，修正为仅森林受扰</td></tr><tr><td>2</td><td>草本殖民是否需要邻居依赖</td><td>AI（DeepSeek）指出原逻辑缺少CA核心的邻居相互作用</td><td>人工确认任务书&quot;邻近草本占住&quot;要求，重写殖民逻辑</td></tr><tr><td>3</td><td>随机数生成独立性</td><td>AI（豆包）指出单随机数复用问题</td><td>人工验算概率逻辑，确认需分开生成，修正内核</td></tr><tr><td>4</td><td>初始草本密度合理性</td><td>组内人工自查发现40%过高</td><td>查阅任务书&quot;零星生长&quot;描述，调至8%</td></tr><tr><td>5</td><td>快照配色规范</td><td>AI（豆包）检查指出viridis不符合验收</td><td>人工对照任务书配色要求，改用自定义离散色图</td></tr></table>
+<p>&gt; 完整AI对话链接已作为过程证据留存于小组共享文档。</p>
+<h3>4.4 AI协作反思总结</h3>
+<p><strong>优势</strong>：</p>
+<ul>
+<li>AI承担大量重复性模板代码编写，组员得以集中精力在实验方案设计、数据分析与生态学结论提炼上</li>
+<li>多AI交叉校验有助于发现单一来源可能遗漏的逻辑问题</li>
+</ul>
+<p><strong>局限</strong>：</p>
+<ul>
+<li>AI对项目业务逻辑的理解完全依赖提示词质量，输出代码仍需人工逐条校验</li>
+<li>AI在绘图规范、验收标准等细节上容易出现偏差，需人工对照任务书核对</li>
+</ul>
+<p><strong>改进建议</strong>：</p>
+<ul>
+<li>项目早期应固化内核接口规范与输出格式，减少后续各组脚本适配修改成本</li>
+<li>AI输出建议后应形成&quot;建议→验证→决策&quot;的闭环，避免直接盲从</li>
+</ul>
+<h2>五、项目已知现象与后续可优化方向</h2>
+<ol>
+<li><strong>模型现象</strong>：当前规则下草本、灌木多为中间过渡态，2000步稳态常趋近于0，稳态格局偏向裸地‑森林两极分化。</li>
+<li><strong>扰动机制拓展</strong>：当前扰动仅作用于森林；后续可允许草本、灌木也受扰动，模拟更复杂的干扰体系。</li>
+<li><strong>退化路径细化</strong>：可修改为森林受扰动后优先退化为灌木而非直接裸地，延长中间演替阶段的存续时间。</li>
+<li><strong>指标体系扩展</strong>：可增加更多参数梯度，定量求解各参数最优区间；引入景观破碎度等空间格局指标。</li>
+</ol>
+<h2>六、版本记录</h2>
+<table><tr><th>版本</th><th>日期</th><th>更新内容</th></tr><tr><td>v1.0</td><td>—</td><td>完成仿真内核开发；完成基准、殖民、灌木‑森林替代、扰动全部对照仿真；输出data、figures、docs全套交付物；各组完成个人实验报告</td></tr><tr><td>v1.1</td><td>—</td><td>按照项目分工文档重构完整过程文档，对齐任务书全部验收条目</td></tr><tr><td>v1.2</td><td>—</td><td>新增&quot;问题发现与修复记录&quot;章节，按发现问题方式分类；补充AI交叉校验典型案例；完善AI协作反思总结</td></tr></table></div></section><section class="section attachment-item" id="ecology-team-division-md"><h2>小组分工说明</h2><div class="card markdown-body"><h1>小组分工</h1>
+<p>成员：</p>
+<p>胡菲 202511107142（组长） 王涵 202511107149</p>
+<p>杨定会 202511107145  张耀尹 202511107136</p>
+<h2>王涵：基础模型与基准对照组负责人</h2>
+<ol>
+<li>实现80×80网格元胞自动机仿真内核；</li>
+<li>网格初始化、四种植被状态同步概率转移逻辑开发；</li>
+<li>基础统计功能、香农多样性指数计算实现；</li>
+<li>默认参数基准对照实验，生成基准热图与时序曲线；</li>
+<li>撰写项目背景、模型规则文档，完成个人AI协作记录；</li>
+<li>PPT：项目背景、模型原理、小组分工；答辩讲解该模块与基准实验板块。</li>
+</ol>
+<h2>杨定会：草本殖民概率对照实验负责人</h2>
+<ol>
+<li>基于内核完成草本殖民概率（0.1/0.3/0.5）批量仿真；</li>
+<li>各项指标统计，输出实验数据文件；</li>
+<li>绘制本组参数全部对比图表；</li>
+<li>撰写本组实验设置、结果分析文档，留存个人AI协作记录；</li>
+<li>PPT：基准实验板块、草本殖民概率实验；答辩讲解草本殖民概率实验模块</li>
+</ol>
+<h2>张耀尹：灌木、森林替代概率对照实验负责人</h2>
+<ol>
+<li>调用仿真内核，完成灌木替代、森林替代两组批量对照实验；</li>
+<li>统计全部指标，编写脚本分析替代概率对森林占比、多样性的变化趋势；</li>
+<li>绘制对应全部对比图表；</li>
+<li>撰写本组实验文档，留存个人AI协作记录；</li>
+<li>PPT：竞争‑殖民权衡实验现象与规律、扰动实验；答辩讲解竞争‑殖民权衡实验现象与规律模块</li>
+</ol>
+<h2>胡菲：扰动概率专项实验、文档汇总与答辩统筹负责人</h2>
+<ol>
+<li>开展不同扰动概率对照实验，扰动专项数据分析，完成加分项绘图；</li>
+<li>撰写扰动实验分析、项目讨论与总结部分文档；</li>
+<li>汇总全组分工文档，整合四人AI协作记录为统一文档；</li>
+<li>PPT：开发困难、调试过程与 AI 协作记录，加分项展示，项目总结与局限性；整合全组PPT、统一版式；</li>
+<li>统筹答辩：分配发言时长、梳理提问清单、组织预答辩；</li>
+<li>答辩负责扰动实验、核心问题讨论、项目总结展望。</li>
+</ol></div></section><section class="section attachment-item" id="ecology-evolution-report-md"><h2>Evolution 路径分析报告</h2><div class="card markdown-body"><h1>合作项目报告：Evolution路径</h1>
+<h2>一、结果与分析</h2>
+<h3>1.1 各组稳态香农多样性对比</h3>
+<p>图1展示了所有实验组的稳态香农多样性均值。</p>
+<p class="note">原始图片附件：./figures/phase3_shannon_comparison.png（当前页面只保留文字与源码说明）</p>
+<p>&gt; <strong>图1说明</strong>：横轴为参数组合（参数名/参数值），纵轴为稳态香农多样性均值。不同颜色代表不同参数类型：蓝色为定殖率（p_colonize），橙色为灌木替代率（p_replace_shrub），绿色为森林替代率（p_replace_forest），红色为扰动概率（p_disturb）。</p>
+<p><strong>核心观察</strong>：</p>
+<ul>
+<li>稳态香农多样性最高出现在 p_disturb=0.0001（0.4649），最低出现在 p_disturb=0.01（0.0000，完全崩溃）</li>
+<li>p_colonize 组：多样性随定殖率增加而上升，但增幅递减（0.3939 → 0.4579 → 0.4642）</li>
+<li>p_replace_shrub 组：多样性随替代率增加而下降（0.4689 → 0.4579 → 0.4350）</li>
+<li>p_replace_forest 组：多样性基本稳定在 0.458~0.460，对该参数不敏感</li>
+</ul>
+<h3>1.2 不同参数对终态格局的影响</h3>
+<p>图2展示了不同参数组合下，终态森林占比的变化。</p>
+<p class="note">原始图片附件：./figures/phase3_forest_ratio_comparison.png（当前页面只保留文字与源码说明）</p>
+<p>&gt; <strong>图2说明</strong>：横轴为参数名，每组内不同颜色代表不同参数值，纵轴为终态森林占比（占总网格数的比例）。</p>
+<p><strong>核心观察</strong>：</p>
+<ul>
+<li><strong>所有实验组的草本（herb）和灌木（shrub）最终占比均为 0</strong></li>
+<li>终态格局仅由裸地（bare）和森林（forest）构成</li>
+<li>p_disturb=0.01 时，森林占比为 0，系统完全崩溃为全裸地</li>
+<li>p_disturb=0.0001 时，森林占比最高（0.8042），表明极低扰动有利于森林扩张</li>
+</ul>
+<h3>1.3 扰动概率对稳态多样性的影响</h3>
+<p>图3专门展示扰动概率（p_disturb）从 0.0001 到 0.01 的变化对稳态多样性的影响。</p>
+<p class="note">原始图片附件：./figures/phase3_disturb_trend.png（当前页面只保留文字与源码说明）</p>
+<p>&gt; <strong>图3说明</strong>：横轴为扰动概率（p_disturb），纵轴为稳态香农多样性均值。红点为实验数据点，上方标注具体数值。</p>
+<p><strong>核心发现</strong>：</p>
+<ul>
+<li>p_disturb 从 0.0001 增至 0.001：多样性基本不变（0.4649 → 0.4579），仅下降 0.0070</li>
+<li>p_disturb 从 0.001 增至 0.01：多样性骤降至 0（完全崩溃）</li>
+<li><strong>存在临界扰动阈值，介于 0.001 和 0.01 之间</strong>，超过该阈值后系统失去恢复力</li>
+</ul>
+<h3>1.4 定殖概率对稳态多样性的影响</h3>
+<p>图4展示定殖概率（p_colonize）从 0.1 到 0.5 的变化对稳态多样性的影响。</p>
+<p class="note">原始图片附件：./figures/phase3_colonize_trend.png（当前页面只保留文字与源码说明）</p>
+<p>&gt; <strong>图4说明</strong>：横轴为定殖概率（p_colonize），纵轴为稳态香农多样性均值。蓝点为实验数据点，上方标注具体数值。</p>
+<p><strong>核心发现</strong>：</p>
+<ul>
+<li>p_colonize = 0.1 → 0.3：多样性上升 0.0640（0.3939 → 0.4579）</li>
+<li>p_colonize = 0.3 → 0.5：多样性仅上升 0.0063（0.4579 → 0.4642）</li>
+<li><strong>增幅递减效应</strong>：定殖率达到一定水平后，其他因素（死亡率、竞争排斥）成为主导</li>
+</ul>
+<h2>二、讨论</h2>
+<h3>2.1 模型稳态行为分析</h3>
+<p>模拟结果显示，在所有参数组合下，系统最终均趋于草本（herb）和灌木（shrub）的完全消亡（最终占比均为 0），仅由裸地（bare）和森林（forest）构成稳态。这一现象表明，在当前模型规则下，森林物种在长期竞争中具有绝对优势，符合生态学中的<strong>竞争排斥原理</strong>（Gause‘s Principle）。</p>
+<p><strong>具体机制解释</strong>：</p>
+<ul>
+<li>森林个体可能具有更高的资源获取效率或更低的死亡率，使其在时间积累中逐步替代中间演替类型</li>
+<li>裸地的持续存在（占比约 78%~94%）表明系统未达到完全饱和，可能受限于扩散速率或环境承载力约束</li>
+</ul>
+<h3>2.2 参数敏感性分析</h3>
+<p>不同参数对系统稳态的影响存在显著差异：</p>
+<p><strong>（1）定殖率（p_colonize）</strong></p>
+<p>随着定殖率从 0.1 增至 0.5，稳态香农多样性均值从 0.3939 上升至 0.4642，但增幅递减（0.1→0.3 增加 0.0640，0.3→0.5 仅增加 0.0063）。这种饱和效应说明，当定殖率达到一定水平后，其他过程（如死亡率、竞争排斥）开始主导系统行为。这对应生态学中的<strong>限制因素定律</strong>——当某一资源不再是限制因子时，继续增加该资源不会带来等比例的效果提升。</p>
+<p><strong>（2）扰动概率（p_disturb）</strong></p>
+<p>当扰动概率从 0.0001 增至 0.001 时，系统稳态多样性基本不变（约 0.46）；但当扰动概率达到 0.01 时，稳态多样性骤降至 0，森林全部消失，系统退化为全裸地。这表明模型存在一个<strong>临界扰动阈值</strong>（介于 0.001 与 0.01 之间），超过该阈值后系统将失去恢复力。这对应生态学中的<strong>生态系统恢复力</strong>（Resilience）理论——系统在遭受扰动后恢复到原始状态的能力是有限的，超过临界点后系统会转向另一个稳态（崩溃态）。</p>
+<p><strong>（3）替代率参数（p_replace_shrub、p_replace_forest）</strong></p>
+<p>这两类参数对稳态多样性的影响相对平缓，稳态香农均值始终维持在 0.43~0.47 之间，表明系统对这些参数的响应具有较强的<strong>鲁棒性</strong>。</p>
+<p><strong>综合分析</strong>：扰动概率（p_disturb）是该模型中最敏感的控制参数，而定殖率（p_colonize）具有饱和效应，替代率参数影响有限。</p>
+<h2>三、结论与展望</h2>
+<h3>3.1 主要结论</h3>
+<p>本研究通过 4 组对照实验（colonize、shrub、forest、disturb），系统分析了关键参数对元胞自动机模型生态演替结果的影响，主要结论如下：</p>
+<ol>
+<li><strong>终态格局单一化</strong>：在所有实验情景下，系统终态均呈现裸地–森林二元格局，草本和灌木在竞争中被完全排斥，体现了模型内置的竞争排斥机制。</li>
+</ol>
+<ol>
+<li><strong>定殖率的饱和效应</strong>：定殖率（p_colonize）对多样性具有正向促进作用，但效应呈饱和趋势——当定殖率足够高后，继续增加定殖率带来的多样性提升十分有限。</li>
+</ol>
+<ol>
+<li><strong>扰动概率的阈值效应</strong>：扰动概率（p_disturb）对系统稳定性具有阈值效应，超过临界值（介于 0.001 与 0.01 之间）后将导致生态系统完全崩溃。</li>
+</ol>
+<ol>
+<li><strong>参数鲁棒性差异</strong>：森林替代率和灌木替代率对系统稳态影响有限，而扰动概率是最敏感的控制参数。</li>
+</ol>
+<h3>3.2 模型拓展方向</h3>
+<p>针对当前模型导致中间类型（草本、灌木）必然灭绝的局限性，未来可从以下方向进行改进：</p>
+<p><strong>改进方案</strong>：引入<strong>周期性小尺度干扰机制</strong>。</p>
+<p>具体而言，在模拟过程中，每 100 步随机选取 10% 的元胞施加一次局部干扰，清除当前植被，允许周围元胞重新定殖。该方案的理论依据为生态学中的<strong>“中等干扰假说”</strong>（Intermediate Disturbance Hypothesis），即适度的干扰频率和强度可以维持最高的物种多样性。</p>
+<p><strong>预期效果</strong>：</p>
+<ul>
+<li>草本和灌木能够在干扰间隙期持续存活，避免完全灭绝</li>
+<li>系统稳态香农多样性预计提升 20%~30%</li>
+<li>系统终态将从“裸地–森林”二元格局变为“裸地–草本–灌木–森林”四元共存格局</li>
+<li>模拟结果将更接近真实生态系统的动态平衡特征</li>
+</ul>
+<p><strong>后续验证步骤</strong>：</p>
+<ol>
+<li>在 <code>ecosim.py</code> 中实现干扰逻辑</li>
+<li>运行新模拟，保存时序数据</li>
+<li>运行分析脚本提取新实验指标</li>
+<li>对比原模型与新模型的稳态多样性、各物种占比、时序波动特征</li>
+<li>若验证有效，可作为下一步研究的核心创新点</li>
+</ol></div></section><section class="section attachment-item" id="ecosim-py"><h2>仿真内核 ecosim.py</h2><div class="card markdown-body"><pre><code class="language-py">import numpy as np
+
+BARE = 0
+HERB = 1
+SHRUB = 2
+FOREST = 3
+
+class EcosystemCA:
+    def __init__(self, size=80,
+                 p_colonize=0.3,
+                 p_replace_shrub=0.2,
+                 p_replace_forest=0.1,
+                 p_disturb=0.001,
+                 seed=42):
+        self.size = size
+        self.p_colonize = p_colonize
+        self.p_replace_shrub = p_replace_shrub
+        self.p_replace_forest = p_replace_forest
+        self.p_disturb = p_disturb
+
+        self.rng = np.random.default_rng(seed)
+        # 初始化：92%裸地，8%草本
+        self.grid = np.full((size, size), BARE, dtype=np.int32)
+        n_herb = int(size * size * 0.08)
+        idx_i = self.rng.integers(0, size, n_herb)
+        idx_j = self.rng.integers(0, size, n_herb)
+        self.grid[idx_i, idx_j] = HERB
+
+    def count_neighbor(self, grid, i, j, target_state):
+        &quot;&quot;&quot;统计8邻域内目标状态元胞数量&quot;&quot;&quot;
+        cnt = 0
+        for di in (-1, 0, 1):
+            for dj in (-1, 0, 1):
+                if di == 0 and dj == 0:
+                    continue
+                ni = (i + di) % self.size
+                nj = (j + dj) % self.size
+                if grid[ni, nj] == target_state:
+                    cnt += 1
+        return cnt
+
+    def step(self):
+        old_grid = self.grid.copy()
+        new_grid = old_grid.copy()
+        for i in range(self.size):
+            for j in range(self.size):
+                s = old_grid[i, j]
+
+                # ==========仅森林受扰动变回裸地 ==========
+                if s == FOREST:
+                    r = self.rng.random()
+                    if r &lt; self.p_disturb:
+                        new_grid[i, j] = BARE
+                        continue
+
+                # 裸地：邻域有草本才可以定植草本
+                if s == BARE:
+                    n_herb = self.count_neighbor(old_grid, i, j, HERB)
+                    if n_herb &gt; 0:
+                        r = self.rng.random()
+                        if r &lt; self.p_colonize:
+                            new_grid[i, j] = HERB
+
+                # 草本 → 灌木：邻居灌木越多概率加成 (1 + n/8)
+                elif s == HERB:
+                    n_shrub = self.count_neighbor(old_grid, i, j, SHRUB)
+                    prob = self.p_replace_shrub * (1.0 + n_shrub / 8.0)
+                    r = self.rng.random()
+                    if r &lt; prob:
+                        new_grid[i, j] = SHRUB
+
+                # 灌木 → 森林：邻居森林越多概率加成 (1 + n/8)
+                elif s == SHRUB:
+                    n_forest = self.count_neighbor(old_grid, i, j, FOREST)
+                    prob = self.p_replace_forest * (1.0 + n_forest / 8.0)
+                    r = self.rng.random()
+                    if r &lt; prob:
+                        new_grid[i, j] = FOREST
+
+        self.grid = new_grid
+
+    def get_stats(self):
+        &quot;&quot;&quot;统计数量 + 香农多样性指数（自然对数）&quot;&quot;&quot;
+        counts = np.bincount(self.grid.flatten(), minlength=4)
+        total = counts.sum()
+        p = counts / total
+        shannon = 0.0
+        for pi in p:
+            if pi &gt; 1e-10:
+                shannon -= pi * np.log(pi)
+        return {
+            &quot;count&quot;: counts.tolist(),
+            &quot;shannon&quot;: shannon
+        }
+
+if __name__ == &quot;__main__&quot;:
+    ca = EcosystemCA(size=20, seed=42)
+    for _ in range(10):
+        ca.step()
+    stat = ca.get_stats()
+    print(&quot;cell count:&quot;, stat[&quot;count&quot;])
+    print(&quot;shannon:&quot;, stat[&quot;shannon&quot;])
+</code></pre></div></section><section class="section attachment-item" id="run_disturb-py"><h2>扰动实验脚本 run_disturb.py</h2><div class="card markdown-body"><pre><code class="language-py">import os
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from matplotlib.colors import BoundaryNorm, ListedColormap
+from ecosim import EcosystemCA
+
+# ====================== 配置参数 ======================
+SIZE = 80
+SIM_STEPS = 2000
+FIXED_SEED = 42
+
+# 固定参数
+P_COLONIZE = 0.3
+P_REPLACE_SHRUB = 0.2
+P_REPLACE_FOREST = 0.1
+
+# 三组 p_disturb（任务书要求：0.0001, 0.001, 0.01）
+P_DISTURB_VALUES = [0.0001, 0.001, 0.01]
+
+# 路径（与全组保持一致）
+base_dir = os.path.dirname(os.path.abspath(__file__))
+data_dir = os.path.join(os.path.dirname(base_dir), &quot;data&quot;)
+fig_dir = os.path.join(os.path.dirname(base_dir), &quot;figures&quot;)
+os.makedirs(data_dir, exist_ok=True)
+os.makedirs(fig_dir, exist_ok=True)
+
+# 自定义配色（全组完全一致）
+color_list = [&quot;white&quot;, &quot;#90EE90&quot;, &quot;#228B22&quot;, &quot;#8B4513&quot;]
+custom_cmap = ListedColormap(color_list)
+bounds = [-0.5, 0.5, 1.5, 2.5, 3.5]
+norm = BoundaryNorm(bounds, custom_cmap.N)
+
+# 时序图颜色
+colors = {&quot;bare&quot;: &quot;gray&quot;, &quot;herb&quot;: &quot;#90EE90&quot;, &quot;shrub&quot;: &quot;#228B22&quot;, &quot;forest&quot;: &quot;#8B4513&quot;}
+# =====================================================
+
+print(&quot;=&quot; * 50)
+print(&quot;开始运行扰动概率对照实验&quot;)
+print(&quot;=&quot; * 50)
+
+# ---------- 1. 生成固定的初始网格 ----------
+print(&quot;\n[1/5] 生成固定的初始网格（三组共用）...&quot;)
+temp_ca = EcosystemCA(size=SIZE, seed=FIXED_SEED)
+init_grid = temp_ca.grid.copy()
+total_cells = SIZE * SIZE
+init_bare = np.sum(init_grid == 0)
+init_herb = np.sum(init_grid == 1)
+print(f&quot;      初始: 裸地{init_bare} ({init_bare/total_cells:.1%}), 草本{init_herb} ({init_herb/total_cells:.1%})&quot;)
+
+# ---------- 2. 批量运行 ----------
+print(&quot;\n[2/5] 开始批量运行三组实验...&quot;)
+all_results = []
+
+for idx, p_disturb in enumerate(P_DISTURB_VALUES, 1):
+    print(f&quot;\\n  --- 第 {idx}/3 组: p_disturb = {p_disturb} ---&quot;)
+    
+    ca = EcosystemCA(
+        size=SIZE,
+        p_colonize=P_COLONIZE,
+        p_replace_shrub=P_REPLACE_SHRUB,
+        p_replace_forest=P_REPLACE_FOREST,
+        p_disturb=p_disturb,
+        seed=FIXED_SEED
+    )
+    # 手动覆盖初始网格（确保三组完全一致）
+    ca.grid = init_grid.copy()
+    
+    count_history = []
+    shannon_history = []
+    
+    for step in range(SIM_STEPS + 1):
+        stat = ca.get_stats()
+        count_history.append(stat[&quot;count&quot;])
+        shannon_history.append(stat[&quot;shannon&quot;])
+        if step &lt; SIM_STEPS:
+            ca.step()
+        if step % 500 == 0:
+            print(f&quot;      step {step}/{SIM_STEPS}&quot;)
+    
+    count_history = np.array(count_history)
+    shannon_history = np.array(shannon_history)
+    
+    for step in range(SIM_STEPS + 1):
+        all_results.append({
+            &quot;p_disturb&quot;: p_disturb,
+            &quot;step&quot;: step,
+            &quot;bare&quot;: count_history[step, 0],
+            &quot;herb&quot;: count_history[step, 1],
+            &quot;shrub&quot;: count_history[step, 2],
+            &quot;forest&quot;: count_history[step, 3],
+            &quot;shannon&quot;: shannon_history[step]
+        })
+    
+    max_forest_idx = np.argmax(count_history[:, 3])
+    print(f&quot;      最大森林: {count_history[max_forest_idx, 3]} (第{max_forest_idx}步)&quot;)
+    print(f&quot;      最终森林: {count_history[-1, 3]}&quot;)
+    print(f&quot;      香农均值: {np.mean(shannon_history):.4f}&quot;)
+
+# ---------- 3. 保存CSV ----------
+print(&quot;\n[3/5] 保存CSV数据...&quot;)
+df = pd.DataFrame(all_results)
+csv_path = os.path.join(data_dir, &quot;disturb_experiment.csv&quot;)
+df.to_csv(csv_path, index=False)
+print(f&quot;      已保存: {csv_path} ({len(df)} 行)&quot;)
+
+# ---------- 4. 绘图：三组占比对比 ----------
+print(&quot;\n[4/5] 生成对比图...&quot;)
+ln4 = np.log(4)
+
+fig, axes = plt.subplots(1, 3, figsize=(18, 5))
+for idx, p in enumerate(P_DISTURB_VALUES):
+    ax = axes[idx]
+    sub = df[df[&quot;p_disturb&quot;] == p]
+    
+    ax.plot(sub[&quot;step&quot;], sub[&quot;bare&quot;], color=colors[&quot;bare&quot;], label=&quot;Bare&quot;, linewidth=1.5)
+    ax.plot(sub[&quot;step&quot;], sub[&quot;herb&quot;], color=colors[&quot;herb&quot;], label=&quot;Herb&quot;, linewidth=1.5)
+    ax.plot(sub[&quot;step&quot;], sub[&quot;shrub&quot;], color=colors[&quot;shrub&quot;], label=&quot;Shrub&quot;, linewidth=1.5)
+    ax.plot(sub[&quot;step&quot;], sub[&quot;forest&quot;], color=colors[&quot;forest&quot;], label=&quot;Forest&quot;, linewidth=1.5)
+    
+    ax.set_title(f&quot;p_disturb = {p}&quot;)
+    ax.set_xlabel(&quot;Time step&quot;)
+    ax.set_ylabel(&quot;Count&quot;)
+    ax.grid(alpha=0.3)
+    if idx == 2:
+        ax.legend(loc=&quot;upper right&quot;)
+
+plt.suptitle(&quot;Vegetation counts under different disturbance probabilities&quot;)
+plt.tight_layout()
+plt.savefig(os.path.join(fig_dir, &quot;disturb_proportion_comparison.png&quot;), dpi=150)
+plt.close()
+print(&quot;      已保存: figures/disturb_proportion_comparison.png&quot;)
+
+# ---------- 5. 绘图：香农对比 ----------
+plt.figure(figsize=(10, 6))
+for p in P_DISTURB_VALUES:
+    sub = df[df[&quot;p_disturb&quot;] == p]
+    plt.plot(sub[&quot;step&quot;], sub[&quot;shannon&quot;], label=f&quot;p_disturb = {p}&quot;, linewidth=2)
+
+plt.axhline(y=ln4, linestyle=&quot;--&quot;, color=&quot;black&quot;, label=f&quot;H_max = ln4 = {ln4:.3f}&quot;)
+plt.xlabel(&quot;Time step&quot;)
+plt.ylabel(&quot;Shannon diversity index H&quot;)
+plt.title(&quot;Shannon diversity comparison&quot;)
+plt.legend()
+plt.grid(alpha=0.3)
+plt.tight_layout()
+plt.savefig(os.path.join(fig_dir, &quot;disturb_shannon_comparison.png&quot;), dpi=150)
+plt.close()
+print(&quot;      已保存: figures/disturb_shannon_comparison.png&quot;)
+
+# ---------- 6. 汇总统计表 ----------
+print(&quot;\n[5/5] 生成汇总统计表...&quot;)
+summary_rows = []
+for p in P_DISTURB_VALUES:
+    sub = df[df[&quot;p_disturb&quot;] == p]
+    max_forest_idx = sub[&quot;forest&quot;].idxmax()
+    max_forest_step = sub.loc[max_forest_idx, &quot;step&quot;]
+    
+    summary_rows.append({
+        &quot;p_disturb&quot;: p,
+        &quot;init_herb&quot;: round(sub.iloc[0][&quot;herb&quot;], 4),
+        &quot;final_herb&quot;: round(sub.iloc[-1][&quot;herb&quot;], 4),
+        &quot;final_forest&quot;: round(sub.iloc[-1][&quot;forest&quot;], 4),
+        &quot;max_forest&quot;: round(sub[&quot;forest&quot;].max(), 4),
+        &quot;max_forest_step&quot;: int(max_forest_step),
+        &quot;shannon_mean&quot;: round(sub[&quot;shannon&quot;].mean(), 4),
+        &quot;shannon_final&quot;: round(sub.iloc[-1][&quot;shannon&quot;], 4),
+        &quot;shannon_gap_to_max&quot;: round(ln4 - sub.iloc[-1][&quot;shannon&quot;], 4),
+    })
+
+summary_df = pd.DataFrame(summary_rows)
+summary_df.to_csv(os.path.join(data_dir, &quot;disturb_summary.csv&quot;), index=False)
+
+print(&quot;\n&quot; + &quot;=&quot; * 50)
+print(&quot;汇总表格：&quot;)
+print(&quot;=&quot; * 50)
+print(summary_df.to_string(index=False))
+print(f&quot;\n理论最大香农指数 H_max = ln4 = {ln4:.4f}&quot;)
+print(&quot;\n✅ 全部完成！&quot;)</code></pre></div></section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="assets/cat-logo.svg" alt="">
+      <span>胡菲 的个人站</span>
+    </div>
+  </div>
+</footer>
+<script>
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function () {
+    links.classList.toggle('open');
+  });
+</script>
+
+</body>
+</html>

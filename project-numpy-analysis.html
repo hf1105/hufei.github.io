@@ -1,0 +1,132 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Numpy 综合实验 · 项目说明</title>
+  <link rel="icon" href="assets/cat-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="index.html">
+      <img class="brand-cat" src="assets/cat-logo.svg" alt="">
+      <span>胡菲 的个人站</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开菜单">☰ 菜单</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="about.html">介绍</a></li>
+      <li><a class="active" href="projects.html">项目</a></li>
+      <li><a href="contact.html">联系</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="btn btn--sm nav-cta" href="contact.html">联系我</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1>Numpy 综合实验：Iris 统计分析、蒙特卡罗模拟与矩阵运算</h1>
+    <p class="accent accent-orange">2026.10.18 · 数据分析与可视化实验 · 个人完成</p>
+    <p>
+      <span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span><span class="tag">scikit-learn</span><span class="tag">PIL</span><span class="tag">数据统计</span>
+    </p>
+    <a class="btn ghost" href="projects.html">← 返回项目列表</a>
+  </section>
+
+  <section class="section">
+    <h2>项目背景</h2>
+    <div class="card">
+      <p>实验围绕 NumPy 向量化计算展开，使用 Iris 鸢尾花数据集完成属性统计、相关性分析与分布可视化；再通过随机模拟、线性代数运算和图像处理任务，巩固数组、矩阵运算、随机数与最小二乘法的代码实现。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>实现内容</h2>
+    <div class="card">
+      <h3>1. Iris 数据统计分析</h3>
+      <ul class="plain">
+        <li>通过 scikit-learn 内置接口导入 150 个 Iris 样本，每个样本包含花萼长度、花萼宽度、花瓣长度、花瓣宽度 4 个属性。</li>
+        <li>使用 NumPy 计算均值、方差、标准差、最小值、最大值和中位数，并用散点图矩阵与直方图观察属性关系和分布形态。</li>
+        <li>调用 np.corrcoef 计算皮尔逊相关系数，量化属性间的线性相关程度。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>2. 蒙特卡罗模拟与积分计算</h3>
+      <ul class="plain">
+        <li>在单位正方形内随机投点，根据落入四分之一单位圆的点数估计圆周率 π。</li>
+        <li>利用期望公式和随机样本均值近似 ∫x² dx，并用黎曼和分割区间验证极限收敛结果。</li>
+        <li>设置随机种子保证实验结果可复现，同时记录不同样本量下估计误差的变化趋势。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>3. 矩阵运算与图像处理</h3>
+      <ul class="plain">
+        <li>实现矩阵转置、矩阵乘法、行列式、逆矩阵、特征值与特征向量计算，并用 np.allclose 验证 Av=λv。</li>
+        <li>使用归并排序在 O(n log n) 时间内统计序列逆序数，避免双重循环的低效率实现。</li>
+        <li>用 PIL 打开彩色图片并转换为 ndarray，再分别得到灰度图和二值图，观察三维数组到二维数组、取值空间逐步压缩的过程。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>结果展示</h2>
+    <div class="card">
+      <img class="project-image detail-image" src="assets/images/numpy/numpy-iris-least-squares.png" alt="最小二乘法拟合花瓣长度与花瓣宽度：散点沿红色回归直线分布，决定系数 R² 为 0.9271">
+      <ul class="plain">
+        <li>花瓣长度与花瓣宽度的相关系数为 0.963，呈极强正相关；最小二乘拟合直线为 petal_width = 0.4158 × petal_length - 0.3631，决定系数 R² = 0.9271。</li>
+        <li>样本量 N=100000 时，蒙特卡罗方法估计 π ≈ 3.137760，误差约 3.83×10⁻³；蒙特卡罗积分 ≈ 0.331938，极限法黎曼和 ≈ 0.33333383。</li>
+        <li>矩阵 A 的行列式为 -3.0，特征值之和约等于矩阵的迹；特征向量验证结果 Av=λv 为 True。</li>
+        <li>彩色图片数组形状为 (200, 300, 3)，灰度图和二值图均为 (200, 300)；二值化后像素取值只剩 0 和 255。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>我的分工</h2>
+    <div class="card">
+      <ul class="plain">
+        <li>完成实验环境配置、Iris 数据集导入、统计特征计算和相关系数矩阵分析。</li>
+        <li>编写蒙特卡罗投点、积分估计、矩阵运算、逆序数统计和图像处理代码。</li>
+        <li>使用 Matplotlib 绘制散点图矩阵、相关系数热力图、直方图、随机投点图、误差收敛曲线、图像对比图和最小二乘拟合直线。</li>
+        <li>整理实验结果、对比数值误差，并记录向量化运算在百万级黎曼和计算中的效率表现。</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="assets/cat-logo.svg" alt="">
+      <span>胡菲 的个人站</span>
+    </div>
+    <div class="footer-meta">
+      <div>© <span id="year">2026</span> 胡菲 · 个人网站</div>
+      <div class="quick">
+        <a href="index.html">首页</a>
+        <a href="about.html">介绍</a>
+        <a href="projects.html">项目</a>
+        <a href="contact.html">联系</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function () {
+    links.classList.toggle('open');
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,174 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>返家乡社会实践材料 · 个人网站</title>
+  <link rel="icon" href="assets/cat-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 28px;
+    }
+    .info-grid p { margin: 6px 0; }
+    .practice-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .practice-figure {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .practice-figure img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+    .practice-figure figcaption {
+      padding: 10px 12px;
+      color: var(--ink-soft);
+      font-size: .88rem;
+      line-height: 1.6;
+    }
+    .practice-video {
+      width: 100%;
+      border-radius: 12px;
+      background: #111827;
+    }
+    @media (max-width: 760px) {
+      .info-grid,
+      .practice-gallery {
+        grid-template-columns: 1fr;
+      }
+      .practice-figure img { height: 240px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="index.html">
+      <img class="brand-cat" src="assets/cat-logo.svg" alt="">
+      <span>胡菲 的个人站</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开菜单">☰ 菜单</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">首页</a></li>
+      <li><a class="active" href="about.html">介绍</a></li>
+      <li><a href="projects.html">项目</a></li>
+      <li><a href="contact.html">联系</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="btn btn--sm nav-cta" href="contact.html">联系我</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1>返家乡社会实践材料</h1>
+    <p>2026 年暑期 · 禄劝彝族苗族自治县审计局政务实践记录，包含实践总结、现场照片、视频。</p>
+  </section>
+
+  <section class="section">
+    <h2>实践基本信息</h2>
+    <div class="card">
+      <div class="info-grid">
+        <p><strong>姓名：</strong>胡菲</p>
+        <p><strong>学院：</strong>理学院</p>
+        <p><strong>专业班级：</strong>数据科学与大数据技术专业 251 班</p>
+        <p><strong>实践类型：</strong>政务实践</p>
+        <p><strong>实践地点：</strong>云南省昆明市禄劝彝族苗族自治县审计局</p>
+        <p><strong>实践岗位：</strong>政务实践岗</p>
+        <p><strong>实践时间：</strong>2026 年 7 月 16 日 — 2026 年 8 月 6 日，共 22 天</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>实践总结</h2>
+    <div class="card">
+      <p>本次政务实践主要到自来水公司协助完成审计项目的数据处理。实践前期提前复习 Excel 函数、预习 SQL 基础语法，熟悉审计基础工作规范，快速适应单位工作节奏。</p>
+      <p>在岗期间，运用 Excel 完成简单的审计原始数据清洗、匹配、汇总，学习通过透视表、条件函数梳理数据异常情况；同时在前辈指导下学习 SQL 数据库操作，利用多表关联查询高效筛选海量业务数据，提升数据核对效率，全程严格遵守政务数据保密规定。</p>
+      <p>实践中参与档案整理、工作研讨，近距离了解基层审计监督工作流程，体会审计守护财政资金、保障民生落地的职责。此次实践将大数据专业知识落地基层政务场景，掌握审计数据实操技能，养成严谨细致的工作习惯，也加深了服务家乡基层的信念。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>现场照片</h2>
+    <div class="practice-gallery">
+      <figure class="practice-figure">
+        <img src="assets/images/practice/sql-database-study.jpg" alt="SQL 数据库学习">
+        <figcaption>SQL 数据库学习：练习数据查询与整理。</figcaption>
+      </figure>
+      <figure class="practice-figure">
+        <img src="assets/images/practice/administrative-law-study.jpg" alt="依法行政大会学习">
+        <figcaption>依法行政大会学习：参加单位组织的学习会议。</figcaption>
+      </figure>
+      <figure class="practice-figure">
+        <img src="assets/images/practice/fixed-asset-site-visit.jpg" alt="固定资产实地考察">
+        <figcaption>固定资产实地考察：赴现场查看固定资产情况。</figcaption>
+      </figure>
+      <figure class="practice-figure">
+        <img src="assets/images/practice/audit-results-report.jpg" alt="项目审计成果及推进情况汇报会">
+        <figcaption>项目审计成果及推进情况汇报会：听取项目进展汇报。</figcaption>
+      </figure>
+      <figure class="practice-figure">
+        <img src="assets/images/practice/audit-issue-discussion.jpg" alt="项目审计问题小组研讨会">
+        <figcaption>项目审计问题小组研讨会：围绕审计问题进行讨论。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>实践视频</h2>
+    <div class="card">
+      <video class="practice-video" controls preload="metadata">
+        <source src="assets/videos/practice/practice-site-record.mp4" type="video/mp4">
+        你的浏览器暂不支持视频播放。
+      </video>
+    </div>
+  </section>
+
+  <a class="btn ghost back-to-project" href="about.html">← 返回介绍页</a>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="assets/cat-logo.svg" alt="">
+      <span>胡菲 的个人站</span>
+    </div>
+    <div class="footer-meta">
+      <div>© <span id="year">2026</span> 胡菲 · 个人网站</div>
+      <div class="quick">
+        <a href="index.html">首页</a>
+        <a href="about.html">介绍</a>
+        <a href="projects.html">项目作品</a>
+        <a href="contact.html">联系</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function () {
+    links.classList.toggle('open');
+  });
+</script>
+
+</body>
+</html>

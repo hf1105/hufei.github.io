@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 110">
+  <defs>
+    <filter id="soft"><feGaussianBlur stdDeviation="1.8"/></filter>
+  </defs>
+  <path d="M60 96 C22 70 10 48 20 30 C30 12 52 16 60 34 C68 16 90 12 100 30 C110 48 98 70 60 96 Z" fill="#F7BCC9" filter="url(#soft)"/>
+  <path d="M60 92 C26 68 15 48 24 32 C33 17 52 20 60 37 C68 20 87 17 96 32 C105 48 94 68 60 92 Z" fill="none" stroke="#D98FA1" stroke-width="2.5" opacity="0.6"/>
+</svg>

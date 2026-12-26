@@ -1,0 +1,686 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>格子与图中游走 · 项目附件 · 附件</title>
+  <link rel="icon" href="assets/cat-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  
+<style>
+  .attachment-nav { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+  .attachment-nav a { display: inline-block; padding: 8px 12px; border: 1.5px solid var(--ink-line); border-radius: 999px; background: var(--paper-card); color: var(--ink-soft); text-decoration: none; }
+  .attachment-nav a:hover { background: var(--brand-tint); color: var(--brand-dark); }
+  .attachment-item { margin-bottom: 24px; }
+  pre { white-space: pre-wrap; word-break: break-word; background: #FFF8EC; border: 1.5px dashed #D8C6A6; border-radius: 12px; padding: 16px; overflow-x: auto; font-family: Consolas, "Courier New", monospace; font-size: .88rem; line-height: 1.7; color: #3A4A5E; }
+  code { font-family: Consolas, "Courier New", monospace; }
+  .markdown-body p { margin: 8px 0; }
+  .markdown-body ul, .markdown-body ol { margin: 8px 0; padding-left: 22px; }
+  .markdown-body table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+  .markdown-body th, .markdown-body td { border: 1px solid #D8C6A6; padding: 8px; }
+  .markdown-body .note { color: var(--ink-soft); font-size: .92rem; }
+</style>
+
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="index.html">
+      <img class="brand-cat" src="assets/cat-logo.svg" alt="">
+      <span>胡菲 的个人站</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开菜单">☰ 菜单</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="about.html">介绍</a></li>
+      <li><a class="active" href="projects.html">项目</a></li>
+      <li><a href="contact.html">联系</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>格子与图中游走 · 项目附件</h1>
+    <p class="accent accent-orange">附件预览页 · 本地预览中直接查看报告与源码</p>
+    <a class="btn ghost back-to-project" href="project-lattice-walk.html">← 返回项目说明</a>
+  </section>
+  <div class="card">
+    <nav class="attachment-nav">
+      <a href="#lab2-overview-md">实验总说明</a><a href="#lab2-checkpoint1-md">检查点 1 说明文档</a><a href="#lab2-checkpoint2-md">检查点 2 说明文档</a><a href="#lattice-h">数组格子头文件 lattice.h</a><a href="#lattice-c">数组格子源码 lattice.c</a><a href="#linked_lattice-h">链表格子头文件 linked_lattice.h</a><a href="#linked_lattice-c">链表格子源码 linked_lattice.c</a><a href="#run_checkpoint1-py">检查点 1 绘图脚本 run_checkpoint1.py</a><a href="#run_checkpoint2-py">检查点 2 绘图脚本 run_checkpoint2.py</a>
+    </nav>
+  </div>
+  <section class="section attachment-item" id="lab2-overview-md"><h2>实验总说明</h2><div class="card markdown-body"><h1>lab02-checkpoint01_02：实验 2「在格子与图中游走」检查点 1 与检查点 2</h1>
+<h2>截止时间</h2>
+<p><strong>2026-10-13（周二）晚 23:59</strong>。评分以截止前你自己 fork 仓库中的<strong>最后一次推送</strong>为准，逾期推送扣分。</p>
+<h2>提交方式（本学期实验统一口径）</h2>
+<ol>
+<li>在本页面右上角点 <strong>Fork</strong>，落到你自己的账号下；<strong>仓库名不要改</strong>。</li>
+<li><code>git clone</code> 你的 fork，在本地完成实验，用 git 记录开发过程，提交信息写清每次改了什么。</li>
+<li>成果目录约定：</li>
+</ol>
+<ul>
+<li><code>checkpoint1/</code>：检查点 1（数组格子、4 种地形、随机行走、ctypes 交互与绘图）的全部代码与简要报告</li>
+<li><code>checkpoint2/</code>：检查点 2（链状节点格子、与数组格子互转、遍历、地势统计、行走与绘图）的全部代码与简要报告</li>
+<li>两个目录内 markdown 报告与代码同放，目录结构自定，但要能让评阅人跑起来</li>
+</ul>
+<ol>
+<li>推送前 <code>git pull origin main</code> 同步教师仓库更新（讲义或口径可能被修正），再 push 到你自己的 fork。</li>
+<li><strong>不建 Pull Request / Merge Request</strong>，评阅只看你自己 fork 仓库内的记录，不看仓库之外的任何内容。</li>
+</ol>
+<h2>任务内容</h2>
+<p>题目全文见课件仓 <code>lab02-walk-on-lattice-and-graph/</code>（slides 与 unified 均有），要点：</p>
+<ul>
+<li><strong>检查点 1</strong>：C 实现静态数组 100×100 格子、局域/全局粗糙度、4 种地形分布、温度模型随机行走（路径长度不小于 1000）；Python 用 ctypes 传地势、驱动行走、matplotlib 绘制 4 张带全局粗糙度的地形图并叠加路径。</li>
+<li><strong>检查点 2</strong>：四方向指针节点构 101×101 链状格子（边界空指针、入口中心 (51,51)）、数组↔链状地势转换、遍历方案、链上地形分布与统计与行走；Python 侧打通数据交互并绘图。</li>
+</ul>
+<p>两个检查点的任务细节（函数返回要求、4 种分布的确切定义、行走概率公式）以课件原文为准，先读再写。</p>
+<h2>要求与提醒</h2>
+<ul>
+<li>代码清晰规范、注释恰当、变量命名规范；前几次报告简要即可。</li>
+<li>每个检查点在满足要求的前提下尽量把程序改得灵活通用，后续检查点（栈队列陷阱、多体排斥、寻路）都在这条链上，只针对当前检查点硬写的代码后面会越来越难改。</li>
+<li>禁止上传：大图、二进制文件（.exe/.dll/.so/.o）、数据文件、Word 文档；只提交可运行源码（.c/.h/.py 等）与 markdown 报告，不要只交 md 没有代码。</li>
+</ul>
+<h2>评分</h2>
+<p>A/B/C/D 四档（95/85/75/65），口径同课程考核文件：独立思考、按时完成、代码规范可运行、分析基本正确为 B 起步；结构优秀有优化、分析严谨体现工程规范为 A。未提交不予评分，抄袭 0 分。</p></div></section><section class="section attachment-item" id="lab2-checkpoint1-md"><h2>检查点 1 说明文档</h2><div class="card markdown-body"><h1>Lab2 Checkpoint 1</h1>
+<h2>实验内容</h2>
+<ul>
+<li>C 语言静态数组实现 101×101 方格子（若按 100×100，修改 <code>#define L 100</code>）。</li>
+<li>实现 4 种地形分布：随机重排、排序按行列、排序按 i+j、排序按距离中心。</li>
+<li>实现局域粗糙度与全局粗糙度计算。</li>
+<li>实现温度模型随机行走，路径长度 5000（≥1000），记录路径。</li>
+<li>Python 使用 ctypes 传递地势、驱动行走、取回路径，并用 matplotlib 绘制地形图与路径。</li>
+</ul>
+<h2>文件说明</h2>
+<ul>
+<li><code>lattice.h</code> / <code>lattice.c</code>：C 核心代码</li>
+<li><code>run_checkpoint1.py</code>：Python 调用与绘图</li>
+<li>编译命令：</li>
+<li>Linux/macOS: <code>gcc -O2 -fPIC -shared lattice.c -o liblattice.so -lm</code></li>
+<li>Windows: <code>gcc -O2 -shared lattice.c -o lattice.dll -lm</code></li>
+<li>运行命令：<code>python run_checkpoint1.py</code></li>
+</ul>
+<h2>实现细节</h2>
+<ul>
+<li>地势值在 [0,1) 均匀分布。</li>
+<li>局域粗糙度：<code>rho_i = sum_j |v_i - v_j|</code>。</li>
+<li>全局粗糙度：所有格点局域粗糙度之和。</li>
+<li>随机行走接受概率：<code>delta &lt;= 0</code> 时概率 1；否则 <code>exp(-delta / T)</code>。</li>
+<li>路径长度：5000。</li>
+</ul>
+<h2>结果</h2>
+<p>程序输出每个地形的全局粗糙度与路径长度，并生成 surface 与 contour 图。</p></div></section><section class="section attachment-item" id="lab2-checkpoint2-md"><h2>检查点 2 说明文档</h2><div class="card markdown-body"><h1>Lab2 Checkpoint 2</h1>
+<h2>实验内容</h2>
+<ul>
+<li>C 语言定义四方向指针节点，链接为 101×101 链状方格子。</li>
+<li>边界指针为 NULL，入口为中心节点 (50,50)（0-based，对应课件 1-based (51,51)）。</li>
+<li>实现数组格子 → 链状格子的地势转换。</li>
+<li>从入口节点出发 BFS/DFS 遍历所有节点。</li>
+<li>在链状格子上计算局域粗糙度与全局粗糙度。</li>
+<li>在链状格子上实现随机行走，记录路径。</li>
+<li>Python 通过 ctypes 调用链状格子，传递地势、驱动行走、取回路径并绘图。</li>
+</ul>
+<h2>文件说明</h2>
+<ul>
+<li><code>linked_lattice.h</code> / <code>linked_lattice.c</code>：C 链状格子实现</li>
+<li><code>run_checkpoint2.py</code>：Python 调用与绘图</li>
+<li>编译命令：</li>
+<li>Linux/macOS: <code>gcc -O2 -fPIC -shared linked_lattice.c -o liblinked.so -lm</code></li>
+<li>Windows: <code>gcc -O2 -shared linked_lattice.c -o linked_lattice.dll -lm</code></li>
+<li>运行命令：<code>python run_checkpoint2.py</code></li>
+</ul>
+<h2>实现细节</h2>
+<ul>
+<li>节点结构包含 <code>i, j, value</code> 和 <code>up/down/left/right</code> 四个指针。</li>
+<li>使用静态二维指针数组 <code>grid[L][L]</code> 辅助建立链接。</li>
+<li>遍历方案：从入口节点出发，使用队列进行 BFS，<code>visited</code> 标记防止重复。</li>
+<li>随机行走规则与检查点 1 相同：<code>delta &lt;= 0</code> 接受，否则以 <code>exp(-delta/T)</code> 接受。</li>
+</ul>
+<h2>结果</h2>
+<p>程序输出遍历节点数、每个地形的全局粗糙度与路径长度，并生成 surface 与 contour 图。</p></div></section><section class="section attachment-item" id="lattice-h"><h2>数组格子头文件 lattice.h</h2><div class="card markdown-body"><pre><code class="language-h">#ifndef LATTICE_H
+#define LATTICE_H
+
+#define L 101
+#define MAX_STEPS 5000
+
+void set_seed(unsigned int seed);
+void init_terrain(double *terrain, int lx, int ly, int mode, unsigned int seed);
+double local_roughness(double *terrain, int lx, int ly, int i, int j);
+double global_roughness(double *terrain, int lx, int ly);
+int random_walk(double *terrain, int lx, int ly,
+                int start_i, int start_j,
+                double T, int steps,
+                int *path_i, int *path_j);
+
+#endif</code></pre></div></section><section class="section attachment-item" id="lattice-c"><h2>数组格子源码 lattice.c</h2><div class="card markdown-body"><pre><code class="language-c">#include &quot;lattice.h&quot;
+#include &lt;stdlib.h&gt;
+#include &lt;math.h&gt;
+#include &lt;string.h&gt;
+
+static int cmp_double(const void *a, const void *b) {
+    double da = *(const double*)a;
+    double db = *(const double*)b;
+    return (da &gt; db) - (da &lt; db);
+}
+
+void set_seed(unsigned int seed) {
+    srand(seed);
+}
+
+void init_terrain(double *terrain, int lx, int ly, int mode, unsigned int seed) {
+    int n = lx * ly;
+    double *vals = (double*)malloc(n * sizeof(double));
+    srand(seed);
+    for (int k = 0; k &lt; n; k++) {
+        vals[k] = (double)rand() / RAND_MAX;
+    }
+
+    if (mode == 0) {
+        // 完全随机
+    } else if (mode == 1) {
+        // 随机重排
+        for (int k = n - 1; k &gt; 0; k--) {
+            int r = rand() % (k + 1);
+            double tmp = vals[k]; vals[k] = vals[r]; vals[r] = tmp;
+        }
+    } else if (mode == 2) {
+        // 排序后按从左到右、从上到下分配
+        qsort(vals, n, sizeof(double), cmp_double);
+    } else if (mode == 3) {
+        // 排序后按 i+j 从小到大分配
+        qsort(vals, n, sizeof(double), cmp_double);
+        int *idx = (int*)malloc(n * sizeof(int));
+        for (int k = 0; k &lt; n; k++) idx[k] = k;
+        for (int a = 0; a &lt; n; a++) {
+            for (int b = a + 1; b &lt; n; b++) {
+                int ia = idx[a] / ly, ja = idx[a] % ly;
+                int ib = idx[b] / ly, jb = idx[b] % ly;
+                if (ia + ja &gt; ib + jb ||
+                    (ia + ja == ib + jb &amp;&amp; (ia &gt; ib || (ia == ib &amp;&amp; ja &gt; jb)))) {
+                    int tmp = idx[a]; idx[a] = idx[b]; idx[b] = tmp;
+                }
+            }
+        }
+        double *out = (double*)malloc(n * sizeof(double));
+        for (int k = 0; k &lt; n; k++) out[idx[k]] = vals[k];
+        memcpy(vals, out, n * sizeof(double));
+        free(idx); free(out);
+    } else if (mode == 4) {
+        // 排序后按到中心距离从小到大分配
+        qsort(vals, n, sizeof(double), cmp_double);
+        int ci = lx / 2, cj = ly / 2;
+        int *idx = (int*)malloc(n * sizeof(int));
+        for (int k = 0; k &lt; n; k++) idx[k] = k;
+        for (int a = 0; a &lt; n; a++) {
+            for (int b = a + 1; b &lt; n; b++) {
+                int ia = idx[a] / ly, ja = idx[a] % ly;
+                int ib = idx[b] / ly, jb = idx[b] % ly;
+                int da = (ia - ci)*(ia - ci) + (ja - cj)*(ja - cj);
+                int db = (ib - ci)*(ib - ci) + (jb - cj)*(jb - cj);
+                if (da &gt; db) {
+                    int tmp = idx[a]; idx[a] = idx[b]; idx[b] = tmp;
+                }
+            }
+        }
+        double *out = (double*)malloc(n * sizeof(double));
+        for (int k = 0; k &lt; n; k++) out[idx[k]] = vals[k];
+        memcpy(vals, out, n * sizeof(double));
+        free(idx); free(out);
+    }
+
+    memcpy(terrain, vals, n * sizeof(double));
+    free(vals);
+}
+
+double local_roughness(double *terrain, int lx, int ly, int i, int j) {
+    double v = terrain[i * ly + j];
+    double sum = 0.0;
+    if (i &gt; 0)    sum += fabs(v - terrain[(i - 1) * ly + j]);
+    if (i &lt; lx-1) sum += fabs(v - terrain[(i + 1) * ly + j]);
+    if (j &gt; 0)    sum += fabs(v - terrain[i * ly + (j - 1)]);
+    if (j &lt; ly-1) sum += fabs(v - terrain[i * ly + (j + 1)]);
+    return sum;
+}
+
+double global_roughness(double *terrain, int lx, int ly) {
+    double sum = 0.0;
+    for (int i = 0; i &lt; lx; i++)
+        for (int j = 0; j &lt; ly; j++)
+            sum += local_roughness(terrain, lx, ly, i, j);
+    return sum;
+}
+
+int random_walk(double *terrain, int lx, int ly,
+                int start_i, int start_j,
+                double T, int steps,
+                int *path_i, int *path_j) {
+    int cur_i = start_i, cur_j = start_j;
+    for (int t = 0; t &lt; steps; t++) {
+        path_i[t] = cur_i;
+        path_j[t] = cur_j;
+
+        int dir = rand() % 4;
+        int ni = cur_i, nj = cur_j;
+        if (dir == 0) ni--;
+        else if (dir == 1) ni++;
+        else if (dir == 2) nj--;
+        else if (dir == 3) nj++;
+
+        if (ni &lt; 0 || ni &gt;= lx || nj &lt; 0 || nj &gt;= ly) continue;
+
+        double v_cur = terrain[cur_i * ly + cur_j];
+        double v_next = terrain[ni * ly + nj];
+        double delta = v_next - v_cur;
+        double p = (delta &lt;= 0.0) ? 1.0 : exp(-delta / T);
+        double r = (double)rand() / RAND_MAX;
+        if (r &lt; p) {
+            cur_i = ni;
+            cur_j = nj;
+        }
+    }
+    return 0;
+}</code></pre></div></section><section class="section attachment-item" id="linked_lattice-h"><h2>链表格子头文件 linked_lattice.h</h2><div class="card markdown-body"><pre><code class="language-h">#ifndef LINKED_LATTICE_H
+#define LINKED_LATTICE_H
+
+#define L 101
+#define MAX_STEPS 5000
+
+typedef struct Node {
+    int i, j;
+    double value;
+    struct Node *up;
+    struct Node *down;
+    struct Node *left;
+    struct Node *right;
+} Node;
+
+void set_seed(unsigned int seed);
+void build_lattice(void);
+void free_lattice(void);
+void set_terrain_from_array(double *terrain, int lx, int ly);
+double global_roughness_linked(void);
+int random_walk_linked(double T, int steps, int *path_i, int *path_j);
+int traverse_all(int *out_i, int *out_j);
+Node* get_entry(void);
+
+#endif</code></pre></div></section><section class="section attachment-item" id="linked_lattice-c"><h2>链表格子源码 linked_lattice.c</h2><div class="card markdown-body"><pre><code class="language-c">#include &quot;linked_lattice.h&quot;
+#include &lt;stdlib.h&gt;
+#include &lt;math.h&gt;
+#include &lt;string.h&gt;
+
+static Node *grid[L][L] = {NULL};
+static Node *entry = NULL;
+
+void set_seed(unsigned int seed) {
+    srand(seed);
+}
+
+void build_lattice(void) {
+    for (int i = 0; i &lt; L; i++) {
+        for (int j = 0; j &lt; L; j++) {
+            grid[i][j] = (Node*)malloc(sizeof(Node));
+            grid[i][j]-&gt;i = i;
+            grid[i][j]-&gt;j = j;
+            grid[i][j]-&gt;value = 0.0;
+            grid[i][j]-&gt;up = grid[i][j]-&gt;down = grid[i][j]-&gt;left = grid[i][j]-&gt;right = NULL;
+        }
+    }
+    for (int i = 0; i &lt; L; i++) {
+        for (int j = 0; j &lt; L; j++) {
+            if (i &gt; 0)    grid[i][j]-&gt;up = grid[i-1][j];
+            if (i &lt; L-1)  grid[i][j]-&gt;down = grid[i+1][j];
+            if (j &gt; 0)    grid[i][j]-&gt;left = grid[i][j-1];
+            if (j &lt; L-1)  grid[i][j]-&gt;right = grid[i][j+1];
+        }
+    }
+    entry = grid[L/2][L/2];  // 0-based (50,50)，对应课件 1-based (51,51)
+}
+
+void free_lattice(void) {
+    for (int i = 0; i &lt; L; i++) {
+        for (int j = 0; j &lt; L; j++) {
+            free(grid[i][j]);
+            grid[i][j] = NULL;
+        }
+    }
+    entry = NULL;
+}
+
+void set_terrain_from_array(double *terrain, int lx, int ly) {
+    for (int i = 0; i &lt; lx; i++) {
+        for (int j = 0; j &lt; ly; j++) {
+            grid[i][j]-&gt;value = terrain[i * ly + j];
+        }
+    }
+}
+
+static double local_roughness_node(Node *n) {
+    double v = n-&gt;value;
+    double sum = 0.0;
+    if (n-&gt;up)    sum += fabs(v - n-&gt;up-&gt;value);
+    if (n-&gt;down)  sum += fabs(v - n-&gt;down-&gt;value);
+    if (n-&gt;left)  sum += fabs(v - n-&gt;left-&gt;value);
+    if (n-&gt;right) sum += fabs(v - n-&gt;right-&gt;value);
+    return sum;
+}
+
+double global_roughness_linked(void) {
+    double sum = 0.0;
+    for (int i = 0; i &lt; L; i++) {
+        for (int j = 0; j &lt; L; j++) {
+            sum += local_roughness_node(grid[i][j]);
+        }
+    }
+    return sum;
+}
+
+int traverse_all(int *out_i, int *out_j) {
+    int visited[L][L] = {0};
+    Node *queue[L * L];
+    int head = 0, tail = 0, count = 0;
+    if (!entry) return 0;
+    queue[tail++] = entry;
+    visited[entry-&gt;i][entry-&gt;j] = 1;
+
+    while (head &lt; tail) {
+        Node *n = queue[head++];
+        out_i[count] = n-&gt;i;
+        out_j[count] = n-&gt;j;
+        count++;
+
+        Node *neis[4] = {n-&gt;up, n-&gt;down, n-&gt;left, n-&gt;right};
+        for (int k = 0; k &lt; 4; k++) {
+            if (neis[k] &amp;&amp; !visited[neis[k]-&gt;i][neis[k]-&gt;j]) {
+                visited[neis[k]-&gt;i][neis[k]-&gt;j] = 1;
+                queue[tail++] = neis[k];
+            }
+        }
+    }
+    return count;
+}
+
+int random_walk_linked(double T, int steps, int *path_i, int *path_j) {
+    if (!entry) return -1;
+    Node *cur = entry;
+    for (int t = 0; t &lt; steps; t++) {
+        path_i[t] = cur-&gt;i;
+        path_j[t] = cur-&gt;j;
+
+        int dir = rand() % 4;
+        Node *next = NULL;
+        if (dir == 0) next = cur-&gt;up;
+        else if (dir == 1) next = cur-&gt;down;
+        else if (dir == 2) next = cur-&gt;left;
+        else if (dir == 3) next = cur-&gt;right;
+
+        if (!next) continue;
+
+        double delta = next-&gt;value - cur-&gt;value;
+        double p = (delta &lt;= 0.0) ? 1.0 : exp(-delta / T);
+        double r = (double)rand() / RAND_MAX;
+        if (r &lt; p) {
+            cur = next;
+        }
+    }
+    return 0;
+}
+
+Node* get_entry(void) {
+    return entry;
+}</code></pre></div></section><section class="section attachment-item" id="run_checkpoint1-py"><h2>检查点 1 绘图脚本 run_checkpoint1.py</h2><div class="card markdown-body"><pre><code class="language-py">import ctypes
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib import cm
+import sys
+
+L = 101
+MAX_STEPS = 5000
+T = 1.0
+START_I = L // 2
+START_J = L // 2
+
+# 加载 C 库
+if sys.platform.startswith(&quot;win&quot;):
+    lib_path = &quot;./lattice.dll&quot;
+else:
+    lib_path = &quot;./liblattice.so&quot;
+lib = ctypes.CDLL(lib_path)
+
+# 设置函数签名
+lib.set_seed.argtypes = [ctypes.c_uint]
+lib.global_roughness.argtypes = [ctypes.POINTER(ctypes.c_double), ctypes.c_int, ctypes.c_int]
+lib.global_roughness.restype = ctypes.c_double
+lib.random_walk.argtypes = [
+    ctypes.POINTER(ctypes.c_double), ctypes.c_int, ctypes.c_int,
+    ctypes.c_int, ctypes.c_int,
+    ctypes.c_double, ctypes.c_int,
+    ctypes.POINTER(ctypes.c_int), ctypes.POINTER(ctypes.c_int)
+]
+lib.random_walk.restype = ctypes.c_int
+
+def generate_terrain(mode, seed=42):
+    rng = np.random.default_rng(seed)
+    vals = rng.random(L * L)
+    if mode == 0:
+        return vals.reshape((L, L))
+    if mode == 1:
+        rng.shuffle(vals)
+        return vals.reshape((L, L))
+    if mode == 2:
+        vals.sort()
+        return vals.reshape((L, L))
+    if mode == 3:
+        vals.sort()
+        coords = [(i + j, i, j) for i in range(L) for j in range(L)]
+        coords.sort()
+        out = np.empty((L, L))
+        for k, (_, i, j) in enumerate(coords):
+            out[i, j] = vals[k]
+        return out
+    if mode == 4:
+        vals.sort()
+        ci, cj = L // 2, L // 2
+        coords = [((i - ci)**2 + (j - cj)**2, i, j) for i in range(L) for j in range(L)]
+        coords.sort()
+        out = np.empty((L, L))
+        for k, (_, i, j) in enumerate(coords):
+            out[i, j] = vals[k]
+        return out
+    raise ValueError(&quot;mode must be 0..4&quot;)
+
+def run_walk(terrain, T, steps=MAX_STEPS, seed=123):
+    lib.set_seed(seed)
+    c_terrain = np.ascontiguousarray(terrain, dtype=np.float64)
+    ptr = c_terrain.ctypes.data_as(ctypes.POINTER(ctypes.c_double))
+    path_i = (ctypes.c_int * steps)()
+    path_j = (ctypes.c_int * steps)()
+    lib.random_walk(ptr, L, L, START_I, START_J, ctypes.c_double(T), steps, path_i, path_j)
+    pi = np.array(path_i[:steps], dtype=np.int32)
+    pj = np.array(path_j[:steps], dtype=np.int32)
+    return pi, pj
+
+def plot_terrain(terrain, path_i, path_j, gr, title, fname):
+    X, Y = np.meshgrid(np.arange(L), np.arange(L), indexing=&quot;ij&quot;)
+    fig = plt.figure(figsize=(10, 8))
+    ax = fig.add_subplot(111, projection=&quot;3d&quot;)
+    ax.plot_surface(X, Y, terrain, cmap=cm.terrain, alpha=0.8)
+    ax.plot(path_i, path_j, terrain[path_i, path_j], color=&quot;red&quot;, linewidth=1.0, label=&quot;walk path&quot;)
+    ax.set_title(f&quot;{title}\\nGlobal roughness = {gr:.2f}&quot;)
+    ax.set_xlabel(&quot;i&quot;)
+    ax.set_ylabel(&quot;j&quot;)
+    ax.set_zlabel(&quot;height&quot;)
+    ax.legend()
+    plt.tight_layout()
+    plt.savefig(fname, dpi=150)
+    plt.close(fig)
+
+    fig2, ax2 = plt.subplots(figsize=(8, 7))
+    cs = ax2.contourf(X, Y, terrain, levels=20, cmap=cm.terrain)
+    fig2.colorbar(cs, ax=ax2)
+    ax2.plot(path_i, path_j, color=&quot;red&quot;, linewidth=1.0)
+    ax2.set_title(f&quot;{title} contour\\nGlobal roughness = {gr:.2f}&quot;)
+    ax2.set_xlabel(&quot;i&quot;)
+    ax2.set_ylabel(&quot;j&quot;)
+    plt.tight_layout()
+    plt.savefig(fname.replace(&quot;.png&quot;, &quot;_contour.png&quot;), dpi=150)
+    plt.close(fig2)
+
+def main():
+    # 对应课件 4 种分布：随机重排、排序按行列、排序按 i+j、排序按距离中心
+    modes = [1, 2, 3, 4]
+    titles = [
+        &quot;Random reshuffle&quot;,
+        &quot;Sorted row-major&quot;,
+        &quot;Sorted by i+j&quot;,
+        &quot;Sorted by distance to center&quot;
+    ]
+    for mode, title in zip(modes, titles):
+        terrain = generate_terrain(mode)
+        c_terrain = np.ascontiguousarray(terrain, dtype=np.float64)
+        ptr = c_terrain.ctypes.data_as(ctypes.POINTER(ctypes.c_double))
+        gr = lib.global_roughness(ptr, L, L)
+        path_i, path_j = run_walk(terrain, T=1.0, steps=MAX_STEPS, seed=123)
+        fname = f&quot;terrain_mode_{mode}.png&quot;
+        plot_terrain(terrain, path_i, path_j, gr, title, fname)
+        print(f&quot;mode={mode}, global roughness={gr:.4f}, path length={len(path_i)}&quot;)
+
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre></div></section><section class="section attachment-item" id="run_checkpoint2-py"><h2>检查点 2 绘图脚本 run_checkpoint2.py</h2><div class="card markdown-body"><pre><code class="language-py">import ctypes
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib import cm
+import sys
+
+L = 101
+MAX_STEPS = 5000
+T = 1.0
+
+if sys.platform.startswith(&quot;win&quot;):
+    lib_path = &quot;./linked_lattice.dll&quot;
+else:
+    lib_path = &quot;./liblinked.so&quot;
+lib = ctypes.CDLL(lib_path)
+
+lib.set_seed.argtypes = [ctypes.c_uint]
+lib.build_lattice.argtypes = []
+lib.free_lattice.argtypes = []
+lib.set_terrain_from_array.argtypes = [ctypes.POINTER(ctypes.c_double), ctypes.c_int, ctypes.c_int]
+lib.global_roughness_linked.argtypes = []
+lib.global_roughness_linked.restype = ctypes.c_double
+lib.random_walk_linked.argtypes = [ctypes.c_double, ctypes.c_int, ctypes.POINTER(ctypes.c_int), ctypes.POINTER(ctypes.c_int)]
+lib.random_walk_linked.restype = ctypes.c_int
+lib.traverse_all.argtypes = [ctypes.POINTER(ctypes.c_int), ctypes.POINTER(ctypes.c_int)]
+lib.traverse_all.restype = ctypes.c_int
+
+def generate_terrain(mode, seed=42):
+    rng = np.random.default_rng(seed)
+    vals = rng.random(L * L)
+    if mode == 0:
+        return vals.reshape((L, L))
+    if mode == 1:
+        rng.shuffle(vals)
+        return vals.reshape((L, L))
+    if mode == 2:
+        vals.sort()
+        return vals.reshape((L, L))
+    if mode == 3:
+        vals.sort()
+        coords = [(i + j, i, j) for i in range(L) for j in range(L)]
+        coords.sort()
+        out = np.empty((L, L))
+        for k, (_, i, j) in enumerate(coords):
+            out[i, j] = vals[k]
+        return out
+    if mode == 4:
+        vals.sort()
+        ci, cj = L // 2, L // 2
+        coords = [((i - ci)**2 + (j - cj)**2, i, j) for i in range(L) for j in range(L)]
+        coords.sort()
+        out = np.empty((L, L))
+        for k, (_, i, j) in enumerate(coords):
+            out[i, j] = vals[k]
+        return out
+    raise ValueError
+
+def plot_terrain(terrain, path_i, path_j, gr, title, fname):
+    X, Y = np.meshgrid(np.arange(L), np.arange(L), indexing=&quot;ij&quot;)
+    fig = plt.figure(figsize=(10, 8))
+    ax = fig.add_subplot(111, projection=&quot;3d&quot;)
+    ax.plot_surface(X, Y, terrain, cmap=cm.terrain, alpha=0.8)
+    ax.plot(path_i, path_j, terrain[path_i, path_j], color=&quot;red&quot;, linewidth=1.0, label=&quot;walk path&quot;)
+    ax.set_title(f&quot;{title}\\nGlobal roughness = {gr:.2f}&quot;)
+    ax.set_xlabel(&quot;i&quot;)
+    ax.set_ylabel(&quot;j&quot;)
+    ax.set_zlabel(&quot;height&quot;)
+    ax.legend()
+    plt.tight_layout()
+    plt.savefig(fname, dpi=150)
+    plt.close(fig)
+
+    fig2, ax2 = plt.subplots(figsize=(8, 7))
+    cs = ax2.contourf(X, Y, terrain, levels=20, cmap=cm.terrain)
+    fig2.colorbar(cs, ax=ax2)
+    ax2.plot(path_i, path_j, color=&quot;red&quot;, linewidth=1.0)
+    ax2.set_title(f&quot;{title} contour\\nGlobal roughness = {gr:.2f}&quot;)
+    ax2.set_xlabel(&quot;i&quot;)
+    ax2.set_ylabel(&quot;j&quot;)
+    plt.tight_layout()
+    plt.savefig(fname.replace(&quot;.png&quot;, &quot;_contour.png&quot;), dpi=150)
+    plt.close(fig2)
+
+def main():
+    lib.build_lattice()
+    lib.set_seed(123)
+
+    out_i = (ctypes.c_int * (L * L))()
+    out_j = (ctypes.c_int * (L * L))()
+    count = lib.traverse_all(out_i, out_j)
+    print(f&quot;Traversed {count} nodes (expected {L*L})&quot;)
+
+    modes = [1, 2, 3, 4]
+    titles = [
+        &quot;Random reshuffle&quot;,
+        &quot;Sorted row-major&quot;,
+        &quot;Sorted by i+j&quot;,
+        &quot;Sorted by distance to center&quot;
+    ]
+    for mode, title in zip(modes, titles):
+        terrain = generate_terrain(mode)
+        c_terrain = np.ascontiguousarray(terrain, dtype=np.float64)
+        ptr = c_terrain.ctypes.data_as(ctypes.POINTER(ctypes.c_double))
+        lib.set_terrain_from_array(ptr, L, L)
+        gr = lib.global_roughness_linked()
+        path_i = (ctypes.c_int * MAX_STEPS)()
+        path_j = (ctypes.c_int * MAX_STEPS)()
+        lib.set_seed(123)
+        lib.random_walk_linked(ctypes.c_double(T), MAX_STEPS, path_i, path_j)
+        pi = np.array(path_i[:MAX_STEPS], dtype=np.int32)
+        pj = np.array(path_j[:MAX_STEPS], dtype=np.int32)
+        fname = f&quot;linked_terrain_mode_{mode}.png&quot;
+        plot_terrain(terrain, pi, pj, gr, title, fname)
+        print(f&quot;mode={mode}, global roughness={gr:.4f}, path length={len(pi)}&quot;)
+    lib.free_lattice()
+
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre></div></section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="assets/cat-logo.svg" alt="">
+      <span>胡菲 的个人站</span>
+    </div>
+  </div>
+</footer>
+<script>
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function () {
+    links.classList.toggle('open');
+  });
+</script>
+
+</body>
+</html>
